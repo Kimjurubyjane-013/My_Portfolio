@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" fill="none">
+  <defs>
+    <linearGradient id="bgGm" x1="0" y1="0" x2="800" y2="450" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#050716"/>
+      <stop offset="100%" stop-color="#170a2e"/>
+    </linearGradient>
+    <linearGradient id="gradGm" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#22d3ee"/>
+      <stop offset="50%" stop-color="#3b82f6"/>
+      <stop offset="100%" stop-color="#e879f9"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#bgGm)"/>
+  <circle cx="400" cy="225" r="200" fill="#a855f7" fill-opacity="0.16"/>
+  <!-- Arcade Arena Grid -->
+  <g stroke="#a855f7" stroke-opacity="0.15" stroke-width="1">
+    <path d="M120 350 L260 150 H540 L680 350 Z"/>
+    <line x1="200" y1="240" x2="600" y2="240"/>
+    <line x1="160" y1="295" x2="640" y2="295"/>
+    <line x1="400" y1="150" x2="400" y2="350"/>
+  </g>
+  <!-- Gamepad / HUD Controller Emblem -->
+  <rect x="235" y="135" width="330" height="180" rx="56" fill="#0b122b" stroke="url(#gradGm)" stroke-width="3"/>
+  <!-- D-Pad -->
+  <path d="M312 195 H336 V219 H360 V243 H336 V267 H312 V243 H288 V219 H312 Z" fill="#172554" stroke="#22d3ee" stroke-width="2"/>
+  <!-- Action Buttons -->
+  <circle cx="472" cy="202" r="12" fill="#06b6d4" fill-opacity="0.25" stroke="#22d3ee" stroke-width="2.5"/>
+  <circle cx="504" cy="228" r="12" fill="#3b82f6" fill-opacity="0.25" stroke="#60a5fa" stroke-width="2.5"/>
+  <circle cx="472" cy="254" r="12" fill="#a855f7" fill-opacity="0.25" stroke="#c084fc" stroke-width="2.5"/>
+  <circle cx="440" cy="228" r="12" fill="#e879f9" fill-opacity="0.25" stroke="#f0abfc" stroke-width="2.5"/>
+  <!-- Center Energy Core -->
+  <circle cx="400" cy="225" r="16" fill="url(#gradGm)" fill-opacity="0.85"/>
+</svg>

@@ -1,0 +1,250 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+    --font-display: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+    --bg-primary: #f5f8f6;
+    --bg-surface: #ffffff;
+    --bg-surface-2: #edf3ef;
+    --accent-primary: #059669;
+    --accent-secondary: #10b981;
+    --text-primary: #0c1410;
+    --text-secondary: #4a5d52;
+    --border-subtle: rgba(12, 20, 16, 0.09);
+  }
+
+  html.dark {
+    --bg-primary: #080B09;
+    --bg-surface: #101713;
+    --bg-surface-2: #151F19;
+    --accent-primary: #00D084;
+    --accent-secondary: #39E6A1;
+    --text-primary: #F4F7F4;
+    --text-secondary: #A4B2A8;
+    --border-subtle: rgba(164, 178, 168, 0.14);
+  }
+
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+  }
+
+  body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    overflow-x: hidden;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  code, pre, .font-mono {
+    font-family: var(--font-mono);
+  }
+}
+
+/* Surface cards & restrained emerald design system */
+.glass-card {
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--border-subtle);
+  box-shadow:
+    0 10px 30px -12px rgba(8, 11, 9, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+html.dark .glass-card {
+  background: linear-gradient(155deg, rgba(16, 23, 19, 0.9), rgba(21, 31, 25, 0.82));
+  border: 1px solid rgba(164, 178, 168, 0.14);
+  box-shadow:
+    0 16px 40px -18px rgba(0, 0, 0, 0.85),
+    inset 0 1px 0 rgba(244, 247, 244, 0.04);
+}
+
+.glass-card-hover {
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.28s ease,
+              box-shadow 0.28s ease;
+}
+
+.glass-card-hover:hover {
+  transform: translateY(-3px);
+  border-color: rgba(5, 150, 105, 0.35);
+  box-shadow: 0 16px 36px -14px rgba(0, 208, 132, 0.14);
+}
+
+html.dark .glass-card-hover:hover {
+  border-color: rgba(0, 208, 132, 0.36);
+  box-shadow:
+    0 20px 44px -16px rgba(0, 0, 0, 0.9),
+    0 0 22px -6px rgba(0, 208, 132, 0.16);
+}
+
+.gradient-text {
+  background: linear-gradient(135deg, #00D084 0%, #39E6A1 55%, #14b8a6 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.gradient-border-btn {
+  position: relative;
+  background: linear-gradient(135deg, rgba(0, 208, 132, 0.14), rgba(57, 230, 161, 0.12));
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px) translateX(0px);
+  }
+  50% {
+    transform: translateY(-10px) translateX(4px);
+  }
+}
+
+@keyframes pulseGlow {
+  0%, 100% {
+    opacity: 0.35;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.6;
+    transform: scale(1.04);
+  }
+}
+
+@keyframes orbitSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 6s ease-in-out infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulseGlow 7s ease-in-out infinite;
+}
+
+.animate-orbit-slow {
+  animation: orbitSpin 28s linear infinite;
+}
+
+/* Custom subtle scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(164, 178, 168, 0.3);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 208, 132, 0.55);
+}
+
+/* ---------- Global micro-interactions ---------- */
+
+.page-enter {
+  animation: pageEnter 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes pageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.btn-fx {
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.25s ease,
+    filter 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.btn-fx:hover {
+  transform: translateY(-2px);
+}
+
+.btn-fx:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.btn-glow:hover {
+  box-shadow: 0 10px 26px -10px rgba(0, 208, 132, 0.45);
+  filter: brightness(1.05);
+}
+
+.skill-card {
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.25s ease;
+}
+
+.skill-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(0, 208, 132, 0.4);
+  box-shadow: 0 12px 26px -14px rgba(0, 208, 132, 0.25);
+}
+
+.viz-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-float-slow,
+  .animate-pulse-glow,
+  .animate-orbit-slow,
+  .page-enter {
+    animation: none;
+  }
+
+  .btn-fx,
+  .skill-card {
+    transition: none;
+  }
+
+  .btn-fx:hover,
+  .btn-fx:active,
+  .skill-card:hover,
+  .glass-card-hover:hover {
+    transform: none;
+  }
+
+  .viz-svg,
+  .viz-svg * {
+    animation: none !important;
+  }
+}

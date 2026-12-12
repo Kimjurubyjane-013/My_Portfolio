@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" fill="none">
+  <defs>
+    <linearGradient id="bgCL" x1="0" y1="0" x2="800" y2="450" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#040818"/>
+      <stop offset="100%" stop-color="#0f1030"/>
+    </linearGradient>
+    <linearGradient id="gradCL" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#06b6d4"/>
+      <stop offset="50%" stop-color="#3b82f6"/>
+      <stop offset="100%" stop-color="#a855f7"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#bgCL)"/>
+  <circle cx="280" cy="200" r="190" fill="#06b6d4" fill-opacity="0.12"/>
+  <circle cx="560" cy="260" r="180" fill="#8b5cf6" fill-opacity="0.14"/>
+  <!-- Interactive Code Learning IDE Frame -->
+  <rect x="86" y="60" width="628" height="330" rx="18" fill="#080f26" stroke="url(#gradCL)" stroke-opacity="0.55" stroke-width="1.5"/>
+  <!-- Left Lesson Pane -->
+  <rect x="108" y="88" width="176" height="274" rx="12" fill="#0c1636" stroke="#38bdf8" stroke-opacity="0.22"/>
+  <rect x="126" y="112" width="110" height="10" rx="5" fill="#22d3ee" fill-opacity="0.8"/>
+  <rect x="126" y="140" width="140" height="30" rx="8" fill="#13224a" stroke="#22d3ee" stroke-opacity="0.4"/>
+  <rect x="126" y="182" width="140" height="30" rx="8" fill="#101b3d"/>
+  <rect x="126" y="224" width="140" height="30" rx="8" fill="#101b3d"/>
+  <rect x="126" y="266" width="140" height="30" rx="8" fill="#101b3d"/>
+  <rect x="126" y="324" width="140" height="8" rx="4" fill="#1e293b"/>
+  <rect x="126" y="324" width="94" height="8" rx="4" fill="url(#gradCL)"/>
+  <!-- Right Code Editor -->
+  <rect x="304" y="88" width="388" height="274" rx="12" fill="#070d22" stroke="#8b5cf6" stroke-opacity="0.28"/>
+  <rect x="330" y="116" width="90" height="9" rx="4.5" fill="#c084fc"/>
+  <rect x="432" y="116" width="120" height="9" rx="4.5" fill="#22d3ee"/>
+  <rect x="352" y="144" width="180" height="9" rx="4.5" fill="#60a5fa" fill-opacity="0.7"/>
+  <rect x="352" y="170" width="230" height="9" rx="4.5" fill="#94a3b8" fill-opacity="0.45"/>
+  <rect x="352" y="196" width="160" height="9" rx="4.5" fill="#34d399" fill-opacity="0.7"/>
+  <rect x="330" y="224" width="110" height="9" rx="4.5" fill="#c084fc"/>
+  <!-- Output Preview Box -->
+  <rect x="330" y="260" width="336" height="80" rx="10" fill="#0d1838" stroke="#22d3ee" stroke-opacity="0.3"/>
+  <path d="M356 292 L370 302 L356 312" stroke="#22d3ee" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="386" y="297" width="168" height="10" rx="5" fill="#67e8f9" fill-opacity="0.8"/>
+</svg>

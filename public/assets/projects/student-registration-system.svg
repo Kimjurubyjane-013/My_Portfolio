@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" fill="none">
+  <defs>
+    <linearGradient id="bgSR" x1="0" y1="0" x2="800" y2="450" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#040818"/>
+      <stop offset="100%" stop-color="#110e2d"/>
+    </linearGradient>
+    <linearGradient id="gradSR" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#06b6d4"/>
+      <stop offset="50%" stop-color="#3b82f6"/>
+      <stop offset="100%" stop-color="#a855f7"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#bgSR)"/>
+  <circle cx="400" cy="225" r="200" fill="#3b82f6" fill-opacity="0.12"/>
+  <!-- Registration Portal Window -->
+  <rect x="128" y="56" width="544" height="338" rx="18" fill="#081028" stroke="url(#gradSR)" stroke-opacity="0.5" stroke-width="1.5"/>
+  <!-- Left Student ID Badge Card -->
+  <rect x="156" y="92" width="176" height="266" rx="14" fill="#0d1738" stroke="#22d3ee" stroke-opacity="0.3"/>
+  <circle cx="244" cy="160" r="34" fill="#13224a" stroke="url(#gradSR)" stroke-width="2.5"/>
+  <circle cx="244" cy="152" r="11" fill="#67e8f9"/>
+  <path d="M224 180 C228 168, 260 168, 264 180" stroke="#67e8f9" stroke-width="2.5" stroke-linecap="round"/>
+  <rect x="190" y="216" width="108" height="10" rx="5" fill="#e2e8f0" fill-opacity="0.75"/>
+  <rect x="204" y="238" width="80" height="8" rx="4" fill="#22d3ee" fill-opacity="0.6"/>
+  <rect x="184" y="294" width="120" height="34" rx="10" fill="url(#gradSR)" fill-opacity="0.3" stroke="#38bdf8" stroke-opacity="0.45"/>
+  <!-- Right Form Fields & Stepper -->
+  <rect x="356" y="92" width="288" height="266" rx="14" fill="#0b132e" stroke="#8b5cf6" stroke-opacity="0.25"/>
+  <!-- Stepper dots -->
+  <circle cx="394" cy="124" r="8" fill="#06b6d4"/>
+  <line x1="406" y1="124" x2="486" y2="124" stroke="#38bdf8" stroke-opacity="0.4" stroke-width="2"/>
+  <circle cx="498" cy="124" r="8" fill="#3b82f6"/>
+  <line x1="510" y1="124" x2="590" y2="124" stroke="#38bdf8" stroke-opacity="0.25" stroke-width="2"/>
+  <circle cx="602" cy="124" r="8" fill="#1e293b" stroke="#a855f7" stroke-width="2"/>
+  <!-- Input fields -->
+  <rect x="382" y="156" width="236" height="34" rx="8" fill="#131f44" stroke="#38bdf8" stroke-opacity="0.28"/>
+  <rect x="382" y="206" width="236" height="34" rx="8" fill="#131f44" stroke="#38bdf8" stroke-opacity="0.28"/>
+  <rect x="382" y="256" width="142" height="34" rx="8" fill="#131f44" stroke="#38bdf8" stroke-opacity="0.28"/>
+  <rect x="536" y="256" width="82" height="34" rx="8" fill="url(#gradSR)" fill-opacity="0.85"/>
+  <rect x="382" y="314" width="110" height="10" rx="5" fill="#34d399" fill-opacity="0.7"/>
+</svg>

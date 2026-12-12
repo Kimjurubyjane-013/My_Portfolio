@@ -1,0 +1,205 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <linearGradient id="avBg" x1="0" y1="0" x2="512" y2="512" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#040817"/>
+      <stop offset="55%" stop-color="#0a1636"/>
+      <stop offset="100%" stop-color="#110c2e"/>
+    </linearGradient>
+    <radialGradient id="avHalo" cx="50%" cy="42%" r="48%">
+      <stop offset="0%" stop-color="#06b6d4" stop-opacity="0.34"/>
+      <stop offset="55%" stop-color="#3b82f6" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#040817" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="rimCyan" x1="120" y1="90" x2="400" y2="420" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#22d3ee"/>
+      <stop offset="55%" stop-color="#3b82f6"/>
+      <stop offset="100%" stop-color="#a855f7"/>
+    </linearGradient>
+    <linearGradient id="hairBase" x1="256" y1="78" x2="256" y2="430" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#14192b"/>
+      <stop offset="45%" stop-color="#0b0f1c"/>
+      <stop offset="100%" stop-color="#070a14"/>
+    </linearGradient>
+    <linearGradient id="skinTone" x1="256" y1="125" x2="256" y2="335" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#fee7da"/>
+      <stop offset="100%" stop-color="#f7ceba"/>
+    </linearGradient>
+    <linearGradient id="hoodieDark" x1="130" y1="310" x2="380" y2="512" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1b2640"/>
+      <stop offset="55%" stop-color="#11182c"/>
+      <stop offset="100%" stop-color="#0b1020"/>
+    </linearGradient>
+    <linearGradient id="hoodInner" x1="256" y1="305" x2="256" y2="410" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0d1426"/>
+      <stop offset="100%" stop-color="#15203b"/>
+    </linearGradient>
+    <linearGradient id="glassGlare" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#67e8f9" stop-opacity="0.28"/>
+      <stop offset="50%" stop-color="#38bdf8" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="eyeGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1f1411"/>
+      <stop offset="65%" stop-color="#3a231c"/>
+      <stop offset="100%" stop-color="#5c392d"/>
+    </linearGradient>
+    <clipPath id="frameClip">
+      <rect width="512" height="512" rx="32"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#frameClip)">
+    <!-- Deep Futuristic Navy Backdrop -->
+    <rect width="512" height="512" fill="url(#avBg)"/>
+    <circle cx="256" cy="215" r="245" fill="url(#avHalo)"/>
+
+    <!-- Subtle Tech Circuit Lines -->
+    <g stroke="#22d3ee" stroke-opacity="0.18" stroke-width="1.5">
+      <path d="M24 128 H88 L112 152"/>
+      <path d="M488 134 H418 L394 158"/>
+      <path d="M34 345 H94 L118 321"/>
+      <path d="M478 352 H412 L388 328"/>
+      <circle cx="24" cy="128" r="3.5" fill="#22d3ee" fill-opacity="0.5"/>
+      <circle cx="488" cy="134" r="3.5" fill="#a855f7" fill-opacity="0.5"/>
+      <circle cx="34" cy="345" r="3.5" fill="#3b82f6" fill-opacity="0.5"/>
+      <circle cx="478" cy="352" r="3.5" fill="#22d3ee" fill-opacity="0.5"/>
+    </g>
+
+    <!-- Orbital Tech Ring Behind Portrait -->
+    <circle cx="256" cy="218" r="168" stroke="url(#rimCyan)" stroke-opacity="0.24" stroke-dasharray="10 10" stroke-width="1.5"/>
+    <circle cx="256" cy="218" r="144" stroke="#38bdf8" stroke-opacity="0.15" stroke-width="1"/>
+
+    <!-- Floating Code Card Left -->
+    <g transform="translate(36 176)">
+      <rect width="74" height="44" rx="10" fill="#09122b" fill-opacity="0.86" stroke="#22d3ee" stroke-opacity="0.38" stroke-width="1.2"/>
+      <rect x="12" y="13" width="26" height="5" rx="2.5" fill="#22d3ee" fill-opacity="0.85"/>
+      <rect x="12" y="24" width="48" height="5" rx="2.5" fill="#60a5fa" fill-opacity="0.55"/>
+    </g>
+
+    <!-- Floating Neural Chip Right -->
+    <g transform="translate(396 168)">
+      <rect width="78" height="48" rx="10" fill="#09122b" fill-opacity="0.86" stroke="#a855f7" stroke-opacity="0.35" stroke-width="1.2"/>
+      <circle cx="22" cy="24" r="4" fill="#22d3ee"/>
+      <circle cx="42" cy="16" r="3.5" fill="#60a5fa"/>
+      <circle cx="56" cy="30" r="4" fill="#c084fc"/>
+      <path d="M22 24 L42 16 L56 30 L22 24" stroke="#38bdf8" stroke-opacity="0.65" stroke-width="1.4"/>
+    </g>
+
+    <!-- Back Layer Straight Long Black Hair (sleek behind shoulders, matching reference photo) -->
+    <path d="M168 158 C154 218, 150 302, 146 392 L366 392 C362 302, 358 218, 344 158 C332 102, 300 84, 256 84 C212 84, 180 102, 168 158 Z" fill="url(#hairBase)"/>
+    <!-- Cyan/Blue Rim Light on Hair Outer Edges -->
+    <path d="M168 158 C155 215, 151 295, 148 378" stroke="#22d3ee" stroke-opacity="0.48" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M344 158 C357 215, 361 295, 364 378" stroke="#3b82f6" stroke-opacity="0.48" stroke-width="2.5" stroke-linecap="round"/>
+
+    <!-- Hoodie Back Collar -->
+    <path d="M162 332 C178 296, 334 296, 350 332 L368 376 L144 376 Z" fill="url(#hoodInner)" stroke="#22d3ee" stroke-opacity="0.28" stroke-width="1.5"/>
+
+    <!-- Neck & Subtle Chin Shadow -->
+    <path d="M224 282 V348 C224 366, 288 366, 288 348 V282 Z" fill="url(#skinTone)"/>
+    <path d="M224 284 C236 306, 276 306, 288 284 V308 C272 320, 240 320, 224 308 Z" fill="#e5b09a" fill-opacity="0.65"/>
+
+    <!-- Shoulders & Sleek Dark Developer Zip Hoodie -->
+    <path d="M96 512 C104 422, 134 366, 186 346 L218 334 L256 382 L294 334 L326 346 C378 366, 408 422, 416 512 Z" fill="url(#hoodieDark)"/>
+    <!-- Rim Highlight on Hoodie Shoulders -->
+    <path d="M100 506 C108 424, 136 368, 186 348" stroke="#22d3ee" stroke-opacity="0.45" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M412 506 C404 424, 376 368, 326 348" stroke="#3b82f6" stroke-opacity="0.45" stroke-width="2.2" stroke-linecap="round"/>
+
+    <!-- Minimalist Inner Dark Tee & Collar -->
+    <path d="M214 338 C230 374, 282 374, 298 338 L286 420 H226 Z" fill="#090e1c"/>
+    <path d="M217 340 C235 366, 277 366, 295 340" stroke="#334155" stroke-width="2"/>
+
+    <!-- Hoodie Front Collar Lapels & Cyan Tech Piping -->
+    <path d="M186 346 C204 378, 224 410, 252 442 L252 512 H174 C168 452, 170 390, 186 346 Z" fill="#17223b" stroke="#22d3ee" stroke-opacity="0.22" stroke-width="1.2"/>
+    <path d="M326 346 C308 378, 288 410, 260 442 L260 512 H338 C344 452, 342 390, 326 346 Z" fill="#141e36" stroke="#3b82f6" stroke-opacity="0.22" stroke-width="1.2"/>
+
+    <!-- Center Zipper Line + Glow Accent -->
+    <line x1="256" y1="432" x2="256" y2="512" stroke="#06b6d4" stroke-opacity="0.55" stroke-width="2.5"/>
+    <rect x="251" y="434" width="10" height="15" rx="3" fill="#22d3ee"/>
+
+    <!-- Hoodie Drawstrings -->
+    <path d="M228 370 C225 404, 223 426, 224 446" stroke="#1e293b" stroke-width="4.5" stroke-linecap="round"/>
+    <path d="M284 370 C287 404, 289 426, 288 446" stroke="#1e293b" stroke-width="4.5" stroke-linecap="round"/>
+    <rect x="220.5" y="444" width="7" height="12" rx="3" fill="#22d3ee"/>
+    <rect x="284.5" y="444" width="7" height="12" rx="3" fill="#38bdf8"/>
+
+    <!-- Subtle Futuristic Tech Emblem on Hoodie Chest -->
+    <g transform="translate(306 432)" opacity="0.88">
+      <rect x="0" y="0" width="28" height="28" rx="7" fill="#091229" stroke="#22d3ee" stroke-opacity="0.5" stroke-width="1.2"/>
+      <path d="M9 11 L6 14 L9 17 M19 11 L22 14 L19 17 M15.5 9 L12.5 19" stroke="#22d3ee" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+
+    <!-- Ears -->
+    <path d="M174 202 C164 202, 163 228, 174 236 C178 238, 182 234, 182 224 V206 Z" fill="#f5cab4"/>
+    <path d="M338 202 C348 202, 349 228, 338 236 C334 238, 330 234, 330 224 V206 Z" fill="#f5cab4"/>
+
+    <!-- Face Silhouette (Soft Oval Contour matching Reference Photo) -->
+    <path d="M177 174 C177 122, 212 102, 256 102 C300 102, 335 122, 335 174 C335 230, 314 274, 276 293 C263 299, 249 299, 236 293 C198 274, 177 230, 177 174 Z" fill="url(#skinTone)"/>
+
+    <!-- Subtle Blush & Cel Face Shading -->
+    <ellipse cx="204" cy="232" rx="18" ry="9" fill="#f4978e" fill-opacity="0.22"/>
+    <ellipse cx="308" cy="232" rx="18" ry="9" fill="#f4978e" fill-opacity="0.22"/>
+    <!-- Left-edge Cool Cyan Rim Light on Cheek -->
+    <path d="M180 198 C181 232, 195 264, 224 284" stroke="#67e8f9" stroke-opacity="0.32" stroke-width="2" stroke-linecap="round"/>
+
+    <!-- Eyebrows (Natural soft arch matching reference photo) -->
+    <path d="M196 184 Q216 177 236 184" stroke="#1f1614" stroke-width="3.6" stroke-linecap="round"/>
+    <path d="M276 184 Q296 177 316 184" stroke="#1f1614" stroke-width="3.6" stroke-linecap="round"/>
+
+    <!-- Left Eye -->
+    <g>
+      <path d="M196 208 Q216 196 236 207 Q218 220 196 208 Z" fill="#ffffff"/>
+      <circle cx="217" cy="207" r="10.5" fill="url(#eyeGrad)"/>
+      <circle cx="217" cy="208" r="5" fill="#120c0a"/>
+      <circle cx="213" cy="203" r="3" fill="#ffffff"/>
+      <circle cx="221" cy="211" r="1.4" fill="#bae6fd"/>
+      <path d="M194 208 Q216 195 237 207" stroke="#181214" stroke-width="3.2" stroke-linecap="round"/>
+    </g>
+
+    <!-- Right Eye -->
+    <g>
+      <path d="M276 207 Q296 196 316 208 Q294 220 276 207 Z" fill="#ffffff"/>
+      <circle cx="295" cy="207" r="10.5" fill="url(#eyeGrad)"/>
+      <circle cx="295" cy="208" r="5" fill="#120c0a"/>
+      <circle cx="291" cy="203" r="3" fill="#ffffff"/>
+      <circle cx="299" cy="211" r="1.4" fill="#bae6fd"/>
+      <path d="M275 207 Q296 195 318 208" stroke="#181214" stroke-width="3.2" stroke-linecap="round"/>
+    </g>
+
+    <!-- Soft Subtle Nose -->
+    <path d="M254 218 C252 228, 250 234, 254 238 C257 240, 261 239, 262 237" stroke="#d99f86" stroke-width="2" stroke-linecap="round"/>
+
+    <!-- Warm Calm Smile -->
+    <path d="M238 260 Q256 271 274 260" stroke="#c86b68" stroke-width="2.6" stroke-linecap="round"/>
+    <path d="M244 263 Q256 268 268 263" fill="#e58c8a" fill-opacity="0.35"/>
+    <path d="M249 273 Q256 276 263 273" stroke="#dca18a" stroke-opacity="0.6" stroke-width="1.4" stroke-linecap="round"/>
+
+    <!-- Sleek Parted Front Hair (parted slightly left-of-center like reference photo, tucked cleanly beside temples) -->
+    <!-- Left Hair Sweep -->
+    <path d="M222 100 C186 104, 162 134, 160 182 C159 224, 164 268, 174 300 C176 244, 180 198, 190 162 C198 136, 212 118, 224 108 Z" fill="url(#hairBase)"/>
+    <!-- Right Hair Sweep across Forehead Part -->
+    <path d="M222 100 C248 92, 294 94, 324 116 C346 134, 355 162, 354 196 C353 236, 348 272, 338 302 C336 246, 332 198, 320 164 C306 132, 264 116, 222 108 Z" fill="url(#hairBase)"/>
+    <!-- Hair Part Subtle Highlight -->
+    <path d="M226 112 C264 118, 304 134, 324 166" stroke="#38bdf8" stroke-opacity="0.28" stroke-width="2" stroke-linecap="round"/>
+    <path d="M204 122 C188 140, 178 166, 176 202" stroke="#22d3ee" stroke-opacity="0.28" stroke-width="2" stroke-linecap="round"/>
+
+    <!-- Stylish Modern Thin Dark Tech Glasses -->
+    <g>
+      <!-- Left Lens -->
+      <rect x="186" y="188" width="58" height="39" rx="11" fill="url(#glassGlare)" stroke="#0f172a" stroke-width="3.6"/>
+      <rect x="186" y="188" width="58" height="39" rx="11" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="1"/>
+      <!-- Right Lens -->
+      <rect x="268" y="188" width="58" height="39" rx="11" fill="url(#glassGlare)" stroke="#0f172a" stroke-width="3.6"/>
+      <rect x="268" y="188" width="58" height="39" rx="11" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="1"/>
+      <!-- Bridge & Temple Arms -->
+      <path d="M244 203 Q256 198 268 203" stroke="#0f172a" stroke-width="3.5" stroke-linecap="round"/>
+      <line x1="176" y1="201" x2="186" y2="203" stroke="#0f172a" stroke-width="3.5" stroke-linecap="round"/>
+      <line x1="326" y1="203" x2="336" y2="201" stroke="#0f172a" stroke-width="3.5" stroke-linecap="round"/>
+      <!-- Subtle Cyan Reflection Lines on Lenses -->
+      <line x1="196" y1="194" x2="208" y2="220" stroke="#a5f3fc" stroke-opacity="0.3" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="278" y1="194" x2="290" y2="220" stroke="#a5f3fc" stroke-opacity="0.3" stroke-width="2.5" stroke-linecap="round"/>
+    </g>
+
+    <!-- Subtle Inner Border Frame -->
+    <rect x="1.5" y="1.5" width="509" height="509" rx="30.5" stroke="url(#rimCyan)" stroke-opacity="0.28" stroke-width="2"/>
+  </g>
+</svg>

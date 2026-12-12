@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" fill="none">
+  <defs>
+    <linearGradient id="bgLib" x1="0" y1="0" x2="800" y2="450" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#040818"/>
+      <stop offset="100%" stop-color="#0d1433"/>
+    </linearGradient>
+    <linearGradient id="gradLib" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#06b6d4"/>
+      <stop offset="50%" stop-color="#3b82f6"/>
+      <stop offset="100%" stop-color="#a855f7"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#bgLib)"/>
+  <circle cx="400" cy="225" r="210" fill="#06b6d4" fill-opacity="0.1"/>
+  <!-- Digital Shelf Cards -->
+  <rect x="96" y="74" width="608" height="302" rx="18" fill="#081028" stroke="url(#gradLib)" stroke-opacity="0.45" stroke-width="1.5"/>
+  <!-- Row of stylized glowing book spines / catalog cards -->
+  <rect x="136" y="114" width="110" height="222" rx="12" fill="#0e1a3d" stroke="#22d3ee" stroke-opacity="0.4"/>
+  <rect x="156" y="142" width="70" height="10" rx="5" fill="#22d3ee" fill-opacity="0.75"/>
+  <rect x="156" y="166" width="52" height="7" rx="3.5" fill="#94a3b8" fill-opacity="0.45"/>
+  <rect x="156" y="280" width="70" height="32" rx="8" fill="#06b6d4" fill-opacity="0.2" stroke="#22d3ee" stroke-opacity="0.45"/>
+
+  <rect x="270" y="114" width="110" height="222" rx="12" fill="#0e1a3d" stroke="#3b82f6" stroke-opacity="0.4"/>
+  <rect x="290" y="142" width="70" height="10" rx="5" fill="#60a5fa" fill-opacity="0.8"/>
+  <rect x="290" y="166" width="56" height="7" rx="3.5" fill="#94a3b8" fill-opacity="0.45"/>
+  <rect x="290" y="280" width="70" height="32" rx="8" fill="#3b82f6" fill-opacity="0.2" stroke="#60a5fa" stroke-opacity="0.45"/>
+
+  <rect x="404" y="114" width="110" height="222" rx="12" fill="#0e1a3d" stroke="#8b5cf6" stroke-opacity="0.4"/>
+  <rect x="424" y="142" width="70" height="10" rx="5" fill="#c084fc" fill-opacity="0.8"/>
+  <rect x="424" y="166" width="48" height="7" rx="3.5" fill="#94a3b8" fill-opacity="0.45"/>
+  <rect x="424" y="280" width="70" height="32" rx="8" fill="#8b5cf6" fill-opacity="0.2" stroke="#c084fc" stroke-opacity="0.45"/>
+
+  <rect x="538" y="114" width="126" height="222" rx="12" fill="#101c42" stroke="url(#gradLib)" stroke-opacity="0.5"/>
+  <circle cx="601" cy="182" r="30" fill="#06b6d4" fill-opacity="0.15" stroke="url(#gradLib)" stroke-width="2"/>
+  <path d="M587 182 H615 M601 168 V196" stroke="#67e8f9" stroke-width="2.5" stroke-linecap="round"/>
+  <rect x="562" y="236" width="78" height="8" rx="4" fill="#cbd5e1" fill-opacity="0.6"/>
+  <rect x="572" y="256" width="58" height="7" rx="3.5" fill="#94a3b8" fill-opacity="0.45"/>
+</svg>
