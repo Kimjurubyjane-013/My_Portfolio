@@ -92,7 +92,7 @@ function handleNav(id: string) {
           @click="emit('toggle-theme')"
           :aria-label="isDark ? 'Switch to light mode' : 'Switch to dark mode'"
           :title="isDark ? 'Switch to light mode' : 'Switch to dark mode'"
-          class="flex h-9 w-9 items-center justify-center rounded-xl glass-card text-slate-700 dark:text-slate-200 hover:border-cyan-400/50 hover:text-cyan-500 dark:hover:text-cyan-300 transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+          class="flex h-9 w-9 items-center justify-center rounded-xl glass-card text-slate-700 dark:text-slate-200 hover:border-emerald-400/50 hover:text-emerald-500 dark:hover:text-emerald-300 transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
         >
           <Sun v-if="isDark" class="h-4 w-4" />
           <Moon v-else class="h-4 w-4" />
@@ -110,7 +110,7 @@ function handleNav(id: string) {
         <button
           type="button"
           @click="mobileOpen = !mobileOpen"
-          class="flex lg:hidden h-9 w-9 items-center justify-center rounded-xl glass-card text-slate-700 dark:text-slate-200 hover:border-cyan-400/50 transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+          class="flex lg:hidden h-9 w-9 items-center justify-center rounded-xl glass-card text-slate-700 dark:text-slate-200 hover:border-emerald-400/50 transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
           :aria-expanded="mobileOpen"
           aria-label="Toggle navigation menu"
         >

@@ -45,7 +45,7 @@ export const PROFILE: ProfileConfig = {
   heroSummary:
     'CS Student at UIT and Aspiring Software Systems Engineer building practical software, exploring Agentic AI Engineering, Cloud Computing (AWS), DevOps, Linux, and Python.',
   aboutText:
-    "I'm a CS Student pursuing a Bachelor of Information Technology (2024–2028) at the University of Information Technology (UIT) with a 3.93 / 4.0 GPA. As an Aspiring Software Systems Engineer, I learn through hands-on projects across software development, Agentic AI Engineering, Linux & networking, and Cloud/DevOps foundations.",
+    "I'm a CS Student pursuing a Bachelor of Information Technology (2024–2028) at the University of Information Technology (UIT) with a 3.93 / 4.0 GPA. As an Aspiring Software Systems Engineer, I learn through hands-on projects across Software Development, Agentic AI Engineering, Linux & Networking, and Cloud & DevOps Foundations.",
   tagline: 'Always learning. Always improving.',
   languages: [
     { name: 'Myanmar', level: 'Fluent' },

@@ -2,7 +2,9 @@ import { ref } from 'vue'
 import { PROFILE } from '../data/profile'
 
 export interface GitHubRepoMeta {
+  fullName: string
   name: string
+  owner: string
   language: string | null
   stargazersCount: number
   updatedAt: string
@@ -11,7 +13,7 @@ export interface GitHubRepoMeta {
 
 export type GitHubSyncState = 'idle' | 'loading' | 'ready' | 'rate-limited' | 'error'
 
-const CACHE_KEY = `portfolio-gh-repos:${PROFILE.githubUsername}`
+const CACHE_KEY = `portfolio-gh-repos:v2:${PROFILE.githubUsername}`
 const CACHE_TTL_MS = 15 * 60 * 1000
 
 const repoMap = ref<Record<string, GitHubRepoMeta>>({})
@@ -56,6 +58,11 @@ export function formatUpdatedDate(isoDate: string): string {
   })
 }
 
+export function extractRepoFullName(repoUrl: string): string | null {
+  const match = repoUrl.match(/github\.com\/([^/]+\/[^/?#]+)/i)
+  return match ? match[1].toLowerCase() : null
+}
+
 export function useGitHubRepos() {
   async function loadRepos() {
     if (syncState.value === 'ready') return
@@ -72,44 +79,55 @@ export function useGitHubRepos() {
     syncState.value = 'loading'
     inflightRequest = (async () => {
       try {
-        const res = await fetch(
-          `https://api.github.com/users/${PROFILE.githubUsername}/repos?per_page=100`,
-          { headers: { Accept: 'application/vnd.github+json' } },
-        )
-
-        if (res.status === 403 || res.status === 429) {
-          syncState.value = 'rate-limited'
-          return
-        }
-
-        if (!res.ok) {
-          syncState.value = 'error'
-          return
-        }
-
-        const data = (await res.json()) as Array<{
-          name?: string
-          language?: string | null
-          stargazers_count?: number
-          updated_at?: string
-          html_url?: string
-        }>
-
-        if (!Array.isArray(data)) {
-          syncState.value = 'error'
-          return
-        }
-
         const nextMap: Record<string, GitHubRepoMeta> = {}
-        for (const item of data) {
-          if (!item.name || !item.html_url || !item.updated_at) continue
-          nextMap[item.name.toLowerCase()] = {
-            name: item.name,
-            language: item.language ?? null,
-            stargazersCount: typeof item.stargazers_count === 'number' ? item.stargazers_count : 0,
-            updatedAt: item.updated_at,
-            htmlUrl: item.html_url,
+
+        // Fetch both owned and collaborator repositories (`type=all`) with pagination guard
+        for (let page = 1; page <= 3; page++) {
+          const res = await fetch(
+            `https://api.github.com/users/${PROFILE.githubUsername}/repos?type=all&per_page=100&page=${page}`,
+            { headers: { Accept: 'application/vnd.github+json' } },
+          )
+
+          if (res.status === 403 || res.status === 429) {
+            syncState.value = 'rate-limited'
+            return
           }
+
+          if (!res.ok) {
+            syncState.value = 'error'
+            return
+          }
+
+          const data = (await res.json()) as Array<{
+            full_name?: string
+            name?: string
+            owner?: { login?: string }
+            language?: string | null
+            stargazers_count?: number
+            updated_at?: string
+            html_url?: string
+          }>
+
+          if (!Array.isArray(data)) {
+            syncState.value = 'error'
+            return
+          }
+
+          for (const item of data) {
+            if (!item.full_name || !item.name || !item.html_url || !item.updated_at) continue
+            const meta: GitHubRepoMeta = {
+              fullName: item.full_name,
+              name: item.name,
+              owner: item.owner?.login ?? PROFILE.githubUsername,
+              language: item.language ?? null,
+              stargazersCount: typeof item.stargazers_count === 'number' ? item.stargazers_count : 0,
+              updatedAt: item.updated_at,
+              htmlUrl: item.html_url,
+            }
+            nextMap[item.full_name.toLowerCase()] = meta
+          }
+
+          if (data.length < 100) break
         }
 
         repoMap.value = nextMap
@@ -125,8 +143,17 @@ export function useGitHubRepos() {
     return inflightRequest
   }
 
-  function getRepoMeta(repoNameOrTitle: string): GitHubRepoMeta | null {
-    return repoMap.value[repoNameOrTitle.toLowerCase()] ?? null
+  function getRepoMeta(repoUrlOrName: string): GitHubRepoMeta | null {
+    const fullName = extractRepoFullName(repoUrlOrName)
+    if (fullName && repoMap.value[fullName]) {
+      return repoMap.value[fullName]
+    }
+    const lower = repoUrlOrName.toLowerCase()
+    return (
+      repoMap.value[lower] ??
+      Object.values(repoMap.value).find((r) => r.name.toLowerCase() === lower) ??
+      null
+    )
   }
 
   return {

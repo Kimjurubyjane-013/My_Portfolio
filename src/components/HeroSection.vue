@@ -94,7 +94,7 @@ const emit = defineEmits<{
             <button
               type="button"
               @click="emit('navigate', 'contact')"
-              class="group mr-1 inline-flex items-center gap-1.5 rounded-md px-1 py-0.5 text-sm font-semibold tracking-wide text-slate-800 dark:text-cyan-100 transition-colors duration-200 hover:text-cyan-600 dark:hover:text-cyan-300 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+              class="group mr-1 inline-flex items-center gap-1.5 rounded-md px-1 py-0.5 text-sm font-semibold tracking-wide text-slate-800 dark:text-emerald-100 transition-colors duration-200 hover:text-emerald-600 dark:hover:text-emerald-300 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
             >
               <span>Connect</span>
               <ArrowRight class="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1" />
@@ -104,7 +104,7 @@ const emit = defineEmits<{
               :href="PROFILE.githubUrl"
               target="_blank"
               rel="noopener noreferrer"
-              class="btn-fx inline-flex items-center gap-2 rounded-xl glass-card px-3 py-1.5 text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-200 hover:border-cyan-400/60 hover:text-cyan-600 dark:hover:text-cyan-300"
+              class="btn-fx inline-flex items-center gap-2 rounded-xl glass-card px-3 py-1.5 text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-200 hover:border-emerald-400/60 hover:text-emerald-600 dark:hover:text-emerald-300"
             >
               <Github class="h-4 w-4" />
               <span>GitHub</span>
@@ -114,7 +114,7 @@ const emit = defineEmits<{
               :href="PROFILE.linkedinUrl"
               target="_blank"
               rel="noopener noreferrer"
-              class="btn-fx inline-flex items-center gap-2 rounded-xl glass-card px-3 py-1.5 text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-200 hover:border-blue-400/60 hover:text-blue-500 dark:hover:text-blue-300"
+              class="btn-fx inline-flex items-center gap-2 rounded-xl glass-card px-3 py-1.5 text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-200 hover:border-teal-400/60 hover:text-teal-500 dark:hover:text-teal-300"
             >
               <Linkedin class="h-4 w-4" />
               <span>LinkedIn</span>
@@ -122,7 +122,7 @@ const emit = defineEmits<{
 
             <a
               :href="`mailto:${PROFILE.email}`"
-              class="btn-fx inline-flex items-center gap-2 rounded-xl glass-card px-3 py-1.5 text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-200 hover:border-purple-400/60 hover:text-purple-500 dark:hover:text-purple-300"
+              class="btn-fx inline-flex items-center gap-2 rounded-xl glass-card px-3 py-1.5 text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-200 hover:border-emerald-400/60 hover:text-emerald-500 dark:hover:text-emerald-300"
             >
               <Mail class="h-4 w-4" />
               <span>Email</span>

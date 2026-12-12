@@ -7,25 +7,25 @@ const focusAreas = [
     icon: GraduationCap,
     title: 'Education',
     detail: `${PROFILE.degree} · ${PROFILE.universityShort} (${PROFILE.educationPeriod})`,
-    accent: 'text-cyan-500',
+    accent: 'text-emerald-600 dark:text-[#00D084]',
   },
   {
     icon: Award,
     title: 'Academic Standing',
     detail: `GPA: ${PROFILE.gpa} at ${PROFILE.universityShort}`,
-    accent: 'text-blue-500',
+    accent: 'text-emerald-500 dark:text-[#39E6A1]',
   },
   {
     icon: Compass,
     title: 'Career Direction',
     detail: `${PROFILE.careerDirection} · ${PROFILE.careerInterest}`,
-    accent: 'text-purple-500',
+    accent: 'text-teal-600 dark:text-teal-400',
   },
   {
     icon: BookOpen,
     title: 'Approach',
-    detail: 'Hands-on development across software systems, Agentic AI, Linux & Cloud/DevOps',
-    accent: 'text-cyan-400',
+    detail: 'Hands-on projects across Software Development, Agentic AI, Linux & Networking, and Cloud & DevOps',
+    accent: 'text-emerald-600 dark:text-[#00D084]',
   },
 ]
 </script>
@@ -76,18 +76,18 @@ const focusAreas = [
 
           <!-- Compact Languages Strip (from Official CV) -->
           <div class="glass-card rounded-2xl p-3.5 sm:px-4 flex flex-wrap items-center justify-between gap-3">
-            <div class="flex items-center gap-2 text-xs font-semibold text-slate-800 dark:text-slate-200">
-              <Languages class="h-4 w-4 text-cyan-500" />
+            <div class="flex items-center gap-2 text-xs font-semibold text-slate-800 dark:text-[#F4F7F4]">
+              <Languages class="h-4 w-4 text-emerald-600 dark:text-[#00D084]" />
               <span>Languages</span>
             </div>
             <div class="flex flex-wrap gap-2">
               <span
                 v-for="lang in PROFILE.languages"
                 :key="lang.name"
-                class="inline-flex items-center gap-1.5 rounded-lg border border-slate-200/80 dark:border-white/10 bg-white/60 dark:bg-white/[0.04] px-2.5 py-1 text-xs font-medium text-slate-700 dark:text-slate-200"
+                class="inline-flex items-center gap-1.5 rounded-lg border border-slate-200/80 dark:border-white/10 bg-white/60 dark:bg-white/[0.04] px-2.5 py-1 text-xs font-medium text-slate-700 dark:text-[#F4F7F4]"
               >
                 <span>{{ lang.name }}</span>
-                <span class="font-mono text-[10.5px] text-cyan-600 dark:text-cyan-400">
+                <span class="font-mono text-[10.5px] text-emerald-600 dark:text-[#39E6A1]">
                   {{ lang.level }}
                 </span>
               </span>
@@ -99,11 +99,11 @@ const focusAreas = [
         <div class="lg:col-span-5">
           <div class="relative mx-auto max-w-sm">
             <div
-              class="absolute -inset-2 rounded-3xl bg-gradient-to-tr from-cyan-500/15 via-blue-500/10 to-purple-500/15 blur-2xl"
+              class="absolute -inset-2 rounded-3xl bg-gradient-to-tr from-emerald-500/12 via-teal-500/8 to-emerald-400/12 blur-2xl"
               aria-hidden="true"
             />
             <div class="relative glass-card rounded-3xl p-4 sm:p-5 overflow-hidden">
-              <div class="relative aspect-square w-full overflow-hidden rounded-2xl border border-cyan-500/25 bg-[#050816]">
+              <div class="relative aspect-square w-full overflow-hidden rounded-2xl border border-emerald-500/25 bg-[#080B09]">
                 <img
                   :src="PROFILE.avatarUrl"
                   :alt="`${PROFILE.name} — Developer Avatar Illustration`"
@@ -112,9 +112,9 @@ const focusAreas = [
               </div>
 
               <!-- Bottom Caption Strip -->
-              <div class="mt-3.5 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
-                <span class="font-medium text-slate-800 dark:text-slate-200">{{ PROFILE.name }}</span>
-                <span class="font-mono text-cyan-600 dark:text-cyan-400">{{ PROFILE.roleLabel }} · {{ PROFILE.universityShort }}</span>
+              <div class="mt-3.5 flex items-center justify-between text-xs text-slate-500 dark:text-[#A4B2A8]">
+                <span class="font-medium text-slate-800 dark:text-[#F4F7F4]">{{ PROFILE.name }}</span>
+                <span class="font-mono text-emerald-600 dark:text-[#39E6A1]">{{ PROFILE.roleLabel }} · {{ PROFILE.universityShort }}</span>
               </div>
             </div>
           </div>

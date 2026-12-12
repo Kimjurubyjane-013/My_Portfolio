@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" fill="none">
+  <defs>
+    <linearGradient id="bgCollab" x1="0" y1="0" x2="800" y2="450" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#080B09" />
+      <stop offset="100%" stop-color="#101713" />
+    </linearGradient>
+    <linearGradient id="gradCollab" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#00D084" />
+      <stop offset="100%" stop-color="#39E6A1" />
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#bgCollab)" />
+  <circle cx="260" cy="225" r="160" fill="#00D084" fill-opacity="0.08" />
+  <circle cx="540" cy="225" r="160" fill="#39E6A1" fill-opacity="0.06" />
+  <g stroke="#00D084" stroke-opacity="0.1" stroke-width="1">
+    <path d="M0 112 H800 M0 225 H800 M0 338 H800" />
+    <path d="M200 0 V450 M400 0 V450 M600 0 V450" />
+  </g>
+  <!-- Git collaboration branch & merge nodes -->
+  <path d="M180 280 C280 280 300 170 400 170 C500 170 520 225 620 225" stroke="url(#gradCollab)" stroke-width="4" stroke-linecap="round" />
+  <path d="M180 170 H400" stroke="#39E6A1" stroke-opacity="0.55" stroke-width="3" stroke-dasharray="8 8" />
+  <circle cx="180" cy="170" r="18" fill="#151F19" stroke="#39E6A1" stroke-width="3" />
+  <circle cx="180" cy="280" r="18" fill="#151F19" stroke="#00D084" stroke-width="3" />
+  <circle cx="400" cy="170" r="24" fill="#151F19" stroke="url(#gradCollab)" stroke-width="3.5" />
+  <circle cx="400" cy="170" r="8" fill="#00D084" />
+  <circle cx="620" cy="225" r="20" fill="#151F19" stroke="#39E6A1" stroke-width="3" />
+</svg>

@@ -38,14 +38,14 @@ function closeModal() {
           <button
             type="button"
             @click="emit('back')"
-            class="inline-flex items-center gap-2 rounded-xl glass-card px-3.5 py-2 text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-200 hover:border-cyan-400/50 hover:text-cyan-600 dark:hover:text-cyan-300 transition-colors cursor-pointer"
+            class="inline-flex items-center gap-2 rounded-xl glass-card px-3.5 py-2 text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-200 hover:border-emerald-400/50 hover:text-emerald-600 dark:hover:text-emerald-300 transition-colors cursor-pointer"
           >
             <ArrowLeft class="h-4 w-4" />
             <span>Back to Portfolio</span>
           </button>
 
           <div>
-            <p class="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-cyan-600 dark:text-cyan-400">
+            <p class="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-emerald-600 dark:text-emerald-400">
               Certificate Gallery
             </p>
             <h1 class="mt-1 font-display text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-slate-950 dark:text-white">
@@ -83,12 +83,12 @@ function closeModal() {
           :key="cert.id"
           type="button"
           @click="openModal(cert)"
-          class="group text-left glass-card rounded-2xl p-3.5 sm:p-4 flex flex-col justify-between transition-all duration-200 hover:-translate-y-0.5 hover:border-cyan-400/45 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+          class="group text-left glass-card rounded-2xl p-3.5 sm:p-4 flex flex-col justify-between transition-all duration-200 hover:-translate-y-0.5 hover:border-emerald-400/45 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
         >
           <div>
             <!-- Original Certificate Thumbnail (No Cropping) -->
             <div
-              class="relative aspect-[4/3] w-full overflow-hidden rounded-xl border border-slate-200/80 dark:border-white/10 bg-slate-900/5 dark:bg-[#070d22] p-1.5 flex items-center justify-center"
+              class="relative aspect-[4/3] w-full overflow-hidden rounded-xl border border-slate-200/80 dark:border-white/10 bg-slate-900/5 dark:bg-[#0d1410] p-1.5 flex items-center justify-center"
             >
               <img
                 :src="cert.imageUrl"
@@ -125,18 +125,18 @@ function closeModal() {
                 </span>
               </div>
 
-              <h2 class="font-display text-sm sm:text-base font-bold leading-snug text-slate-900 dark:text-white group-hover:text-cyan-600 dark:group-hover:text-cyan-300 transition-colors">
+              <h2 class="font-display text-sm sm:text-base font-bold leading-snug text-slate-900 dark:text-white group-hover:text-emerald-600 dark:group-hover:text-emerald-300 transition-colors">
                 {{ cert.title }}
               </h2>
 
               <p class="flex items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400">
-                <Building2 class="h-3.5 w-3.5 shrink-0 text-cyan-500/80" />
+                <Building2 class="h-3.5 w-3.5 shrink-0 text-emerald-500/80" />
                 <span class="truncate">{{ cert.organization }}</span>
               </p>
             </div>
           </div>
 
-          <div class="mt-3 pt-2.5 border-t border-slate-200/70 dark:border-white/10 flex items-center justify-between text-xs font-medium text-cyan-600 dark:text-cyan-400">
+          <div class="mt-3 pt-2.5 border-t border-slate-200/70 dark:border-white/10 flex items-center justify-between text-xs font-medium text-emerald-600 dark:text-emerald-400">
             <span>View certificate</span>
             <Expand class="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
           </div>

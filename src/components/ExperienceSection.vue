@@ -129,31 +129,42 @@ const emit = defineEmits<{
           </div>
         </article>
 
-        <!-- KBZ Hackathon Bootcamp Card -->
+        <!-- KBZ AppCube Bootcamp Card -->
         <article
           v-for="opp in SELECTED_OPPORTUNITIES"
           :key="opp.id"
-          class="lg:col-span-4 glass-card rounded-2xl p-5 sm:p-6 flex flex-col justify-between border border-teal-500/25"
+          class="lg:col-span-4 glass-card rounded-2xl p-5 sm:p-6 flex flex-col justify-between border border-emerald-500/25"
         >
           <div>
             <div class="flex items-start justify-between gap-3">
               <div
-                class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-teal-500/15 border border-teal-500/30 text-teal-600 dark:text-teal-300"
+                class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-500/12 border border-emerald-500/30 text-emerald-600 dark:text-[#39E6A1]"
               >
                 <Sparkles class="h-5 w-5" />
               </div>
               <span
-                class="inline-flex items-center gap-1.5 rounded-full border border-teal-500/35 bg-teal-500/15 px-3 py-1 font-mono text-[11px] font-semibold text-teal-700 dark:text-teal-300"
+                class="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/35 bg-emerald-500/15 px-3 py-1 font-mono text-[11px] font-semibold text-emerald-700 dark:text-[#39E6A1]"
               >
                 <span class="h-1.5 w-1.5 rounded-full bg-current" />
                 {{ opp.status }}
               </span>
             </div>
 
+            <div
+              class="mt-4 relative aspect-[4/3] w-full overflow-hidden rounded-xl border border-slate-200/80 dark:border-white/10 bg-[#080B09]"
+            >
+              <img
+                :src="opp.imageUrl"
+                :alt="opp.imageAlt"
+                loading="lazy"
+                class="h-full w-full object-contain"
+              />
+            </div>
+
             <h3 class="mt-4 font-display text-base sm:text-lg font-bold text-slate-950 dark:text-[#F4F7F4]">
               {{ opp.title }}
             </h3>
-            <p class="mt-2 text-xs sm:text-sm leading-relaxed text-slate-600 dark:text-[#A4B2A8]">
+            <p class="mt-1.5 text-xs sm:text-sm leading-relaxed text-slate-600 dark:text-[#A4B2A8]">
               {{ opp.summary }}
             </p>
           </div>

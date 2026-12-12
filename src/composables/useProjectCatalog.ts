@@ -1,15 +1,17 @@
 import { computed, ref } from 'vue'
 import {
   ALL_PROJECTS,
+  COLLABORATIVE_PROJECTS,
   FEATURED_PROJECTS,
   MORE_PROJECTS,
   type ProjectItem,
 } from '../data/projects'
 
-export type ProjectTab = 'featured' | 'more'
+export type ProjectTab = 'featured' | 'more' | 'collaborative'
 
 export type ProjectFilterId =
   | 'all'
+  | 'collaborative'
   | 'completed'
   | 'in-progress'
   | 'learning'
@@ -28,6 +30,7 @@ export interface ProjectFilterOption {
 
 export const PROJECT_FILTERS: ProjectFilterOption[] = [
   { id: 'all', label: 'All' },
+  { id: 'collaborative', label: 'Collaborative' },
   { id: 'completed', label: 'Completed' },
   { id: 'in-progress', label: 'In Progress' },
   { id: 'learning', label: 'Learning' },
@@ -44,6 +47,8 @@ function matchesFilter(project: ProjectItem, filter: ProjectFilterId): boolean {
   switch (filter) {
     case 'all':
       return true
+    case 'collaborative':
+      return project.ownership === 'collaborative'
     case 'completed':
       return project.status === 'Completed'
     case 'in-progress':
@@ -68,6 +73,7 @@ function matchesSearch(project: ProjectItem, normalizedQuery: string): boolean {
   if (!normalizedQuery) return true
   if (project.title.toLowerCase().includes(normalizedQuery)) return true
   if (project.description.toLowerCase().includes(normalizedQuery)) return true
+  if (project.repoOwner?.toLowerCase().includes(normalizedQuery)) return true
   if (project.technologies.some((t) => t.toLowerCase().includes(normalizedQuery))) return true
   return false
 }
@@ -87,7 +93,9 @@ export function useProjectCatalog() {
       ? ALL_PROJECTS
       : activeTab.value === 'featured'
         ? FEATURED_PROJECTS
-        : MORE_PROJECTS
+        : activeTab.value === 'more'
+          ? MORE_PROJECTS
+          : COLLABORATIVE_PROJECTS
 
     return pool.filter(
       (project) => matchesFilter(project, selectedFilter.value) && matchesSearch(project, query),

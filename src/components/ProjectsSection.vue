@@ -2,6 +2,7 @@
 import { onMounted, ref } from 'vue'
 import { ExternalLink, Github, Info, RotateCcw, Search, Star, X } from 'lucide-vue-next'
 import {
+  COLLABORATIVE_PROJECTS,
   FEATURED_PROJECTS,
   MORE_PROJECTS,
   type ProjectItem,
@@ -46,7 +47,7 @@ function getStatusBadgeClass(status: ProjectStatus): string {
     case 'In Progress':
       return 'border-amber-500/35 bg-amber-500/15 text-amber-700 dark:text-amber-300'
     case 'Learning':
-      return 'border-cyan-500/35 bg-cyan-500/15 text-cyan-700 dark:text-cyan-300'
+      return 'border-teal-500/35 bg-teal-500/15 text-teal-700 dark:text-teal-300'
   }
 }
 </script>
@@ -95,13 +96,25 @@ function getStatusBadgeClass(status: ProjectStatus): string {
             >
               More ({{ MORE_PROJECTS.length }})
             </button>
+            <button
+              type="button"
+              @click="activeTab = 'collaborative'; resetFilters()"
+              class="rounded-lg px-3 py-1.5 text-xs font-semibold transition-all cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
+              :class="
+                !isFilteringAll && activeTab === 'collaborative'
+                  ? 'bg-gradient-to-r from-[#00D084] to-[#39E6A1] text-[#080B09] shadow-sm'
+                  : 'text-slate-600 dark:text-[#A4B2A8] hover:bg-slate-200/60 dark:hover:bg-white/5'
+              "
+            >
+              Collab ({{ COLLABORATIVE_PROJECTS.length }})
+            </button>
           </div>
 
           <a
             href="https://github.com/kimjurubyjane-013?tab=repositories"
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex items-center gap-1.5 rounded-xl glass-card px-3 py-2 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:border-cyan-400/50 hover:text-cyan-500 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+            class="inline-flex items-center gap-1.5 rounded-xl glass-card px-3 py-2 text-xs font-semibold text-slate-700 dark:text-[#F4F7F4] hover:border-emerald-400/50 hover:text-emerald-600 dark:hover:text-[#39E6A1] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
           >
             <Github class="h-3.5 w-3.5" />
             <span>All Repos</span>
@@ -122,7 +135,7 @@ function getStatusBadgeClass(status: ProjectStatus): string {
             type="search"
             aria-label="Search projects by name, technology, or description"
             placeholder="Search projects, tech (Python, Vue, Docker)..."
-            class="w-full rounded-xl glass-card pl-9 pr-9 py-2 text-xs sm:text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:border-cyan-400/70 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+            class="w-full rounded-xl glass-card pl-9 pr-9 py-2 text-xs sm:text-sm text-slate-900 dark:text-[#F4F7F4] placeholder:text-slate-400 dark:placeholder:text-[#A4B2A8]/60 focus:border-emerald-400/70 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
           />
           <button
             v-if="searchQuery"
@@ -135,9 +148,9 @@ function getStatusBadgeClass(status: ProjectStatus): string {
           </button>
         </div>
 
-        <div class="flex flex-wrap items-center gap-2.5 text-xs text-slate-500 dark:text-slate-400">
+        <div class="flex flex-wrap items-center gap-2.5 text-xs text-slate-500 dark:text-[#A4B2A8]">
           <span class="font-mono">
-            Showing <strong class="text-slate-900 dark:text-slate-100">{{ filteredProjects.length }}</strong>
+            Showing <strong class="text-slate-900 dark:text-[#F4F7F4]">{{ filteredProjects.length }}</strong>
             <template v-if="isFilteringAll"> of {{ totalCatalogCount }}</template>
             projects
           </span>
@@ -146,7 +159,7 @@ function getStatusBadgeClass(status: ProjectStatus): string {
             v-if="isFilteringAll"
             type="button"
             @click="resetFilters"
-            class="inline-flex items-center gap-1 rounded-lg border border-cyan-500/30 bg-cyan-500/10 px-2.5 py-1 text-[11px] font-semibold text-cyan-700 dark:text-cyan-300 hover:border-cyan-400/60 transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+            class="inline-flex items-center gap-1 rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-1 text-[11px] font-semibold text-emerald-700 dark:text-[#39E6A1] hover:border-emerald-400/60 transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
           >
             <RotateCcw class="h-3 w-3" />
             <span>Reset</span>
@@ -154,14 +167,14 @@ function getStatusBadgeClass(status: ProjectStatus): string {
 
           <span
             v-if="syncState === 'ready'"
-            class="hidden md:inline-flex items-center gap-1.5 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-2.5 py-0.5 font-mono text-[10.5px] text-emerald-700 dark:text-emerald-300"
+            class="hidden md:inline-flex items-center gap-1.5 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-2.5 py-0.5 font-mono text-[10.5px] text-emerald-700 dark:text-[#39E6A1]"
           >
-            <span class="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+            <span class="h-1.5 w-1.5 rounded-full bg-[#00D084]" />
             GitHub synced
           </span>
           <span
             v-else-if="syncState === 'loading'"
-            class="hidden md:inline-flex items-center gap-1.5 rounded-full border border-cyan-500/25 bg-cyan-500/10 px-2.5 py-0.5 font-mono text-[10.5px] text-cyan-700 dark:text-cyan-300"
+            class="hidden md:inline-flex items-center gap-1.5 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-2.5 py-0.5 font-mono text-[10.5px] text-emerald-700 dark:text-[#39E6A1]"
           >
             Syncing GitHub...
           </span>
@@ -180,11 +193,11 @@ function getStatusBadgeClass(status: ProjectStatus): string {
           type="button"
           :aria-pressed="selectedFilter === filter.id"
           @click="selectedFilter = filter.id"
-          class="rounded-lg px-2.5 py-1 text-[11.5px] font-medium transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+          class="rounded-lg px-2.5 py-1 text-[11.5px] font-medium transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
           :class="
             selectedFilter === filter.id
-              ? 'bg-cyan-500/15 text-cyan-700 dark:text-cyan-300 border border-cyan-500/45 shadow-sm'
-              : 'glass-card text-slate-600 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white hover:border-cyan-400/35'
+              ? 'bg-emerald-500/15 text-emerald-700 dark:text-[#39E6A1] border border-emerald-500/45 shadow-sm'
+              : 'glass-card text-slate-600 dark:text-[#A4B2A8] hover:text-slate-950 dark:hover:text-[#F4F7F4] hover:border-emerald-400/35'
           "
         >
           {{ filter.label }}
@@ -196,16 +209,16 @@ function getStatusBadgeClass(status: ProjectStatus): string {
         v-if="filteredProjects.length === 0"
         class="glass-card rounded-2xl p-8 text-center"
       >
-        <p class="font-display text-base font-semibold text-slate-900 dark:text-white">
+        <p class="font-display text-base font-semibold text-slate-900 dark:text-[#F4F7F4]">
           No matching projects found
         </p>
-        <p class="mt-1 text-xs sm:text-sm text-slate-600 dark:text-slate-400">
+        <p class="mt-1 text-xs sm:text-sm text-slate-600 dark:text-[#A4B2A8]">
           Try clearing your search query or switching to another category or status filter.
         </p>
         <button
           type="button"
           @click="resetFilters"
-          class="btn-fx mt-4 inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-cyan-500 via-blue-600 to-purple-600 px-4 py-2 text-xs font-semibold text-white cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+          class="btn-fx mt-4 inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-[#00D084] to-[#39E6A1] px-4 py-2 text-xs font-semibold text-[#080B09] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
         >
           <RotateCcw class="h-3.5 w-3.5" />
           <span>Reset Filters</span>
@@ -217,7 +230,7 @@ function getStatusBadgeClass(status: ProjectStatus): string {
         <article
           v-for="project in filteredProjects"
           :key="project.id"
-          class="group glass-card rounded-2xl p-3.5 sm:p-4 flex flex-col justify-between transition-all duration-200 hover:-translate-y-0.5 hover:border-cyan-400/40"
+          class="group glass-card rounded-2xl p-3.5 sm:p-4 flex flex-col justify-between transition-all duration-200 hover:-translate-y-0.5 hover:border-emerald-400/40"
         >
           <div>
             <!-- 16:9 Project Thumbnail -->
@@ -229,9 +242,17 @@ function getStatusBadgeClass(status: ProjectStatus): string {
 
             <!-- Title & Status -->
             <div class="mt-3 flex items-start justify-between gap-2">
-              <h3 class="font-display text-sm sm:text-base font-bold leading-snug text-slate-950 dark:text-white group-hover:text-cyan-600 dark:group-hover:text-cyan-300 transition-colors break-words min-w-0">
-                {{ project.title }}
-              </h3>
+              <div class="min-w-0">
+                <h3 class="font-display text-sm sm:text-base font-bold leading-snug text-slate-950 dark:text-[#F4F7F4] group-hover:text-emerald-600 dark:group-hover:text-[#39E6A1] transition-colors break-words">
+                  {{ project.title }}
+                </h3>
+                <p
+                  v-if="project.ownership === 'collaborative'"
+                  class="mt-0.5 font-mono text-[10px] text-emerald-700 dark:text-[#39E6A1]"
+                >
+                  Collaborative · Owner: {{ project.repoOwner }}
+                </p>
+              </div>
               <span
                 class="inline-flex shrink-0 items-center gap-1 rounded-full border px-2 py-0.5 text-[10px] font-semibold"
                 :class="getStatusBadgeClass(project.status)"
@@ -242,7 +263,7 @@ function getStatusBadgeClass(status: ProjectStatus): string {
             </div>
 
             <!-- Concise Short Description -->
-            <p class="mt-1.5 text-xs leading-relaxed text-slate-600 dark:text-slate-300 line-clamp-2">
+            <p class="mt-1.5 text-xs leading-relaxed text-slate-600 dark:text-[#A4B2A8] line-clamp-2">
               {{ project.description }}
             </p>
 
@@ -259,18 +280,18 @@ function getStatusBadgeClass(status: ProjectStatus): string {
 
             <!-- Live GitHub Metadata (only when API succeeds) -->
             <div
-              v-if="getRepoMeta(project.title)"
-              class="mt-2.5 flex items-center gap-3 font-mono text-[10.5px] text-slate-500 dark:text-slate-400"
+              v-if="getRepoMeta(project.repoUrl)"
+              class="mt-2.5 flex items-center gap-3 font-mono text-[10.5px] text-slate-500 dark:text-[#A4B2A8]"
             >
-              <span v-if="getRepoMeta(project.title)?.language">
-                {{ getRepoMeta(project.title)?.language }}
+              <span v-if="getRepoMeta(project.repoUrl)?.language">
+                {{ getRepoMeta(project.repoUrl)?.language }}
               </span>
               <span class="inline-flex items-center gap-1">
                 <Star class="h-3 w-3 text-amber-400" />
-                {{ getRepoMeta(project.title)?.stargazersCount }}
+                {{ getRepoMeta(project.repoUrl)?.stargazersCount }}
               </span>
               <span>
-                Updated {{ formatUpdatedDate(getRepoMeta(project.title)!.updatedAt) }}
+                Updated {{ formatUpdatedDate(getRepoMeta(project.repoUrl)!.updatedAt) }}
               </span>
             </div>
           </div>
@@ -280,7 +301,7 @@ function getStatusBadgeClass(status: ProjectStatus): string {
             <button
               type="button"
               @click="openDetails(project)"
-              class="btn-fx inline-flex h-8 items-center justify-center gap-1.5 rounded-lg border border-cyan-500/35 bg-cyan-500/10 px-2.5 text-xs font-semibold text-cyan-700 dark:text-cyan-300 hover:border-cyan-400/70 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+              class="btn-fx inline-flex h-8 items-center justify-center gap-1.5 rounded-lg border border-emerald-500/35 bg-emerald-500/10 px-2.5 text-xs font-semibold text-emerald-700 dark:text-[#39E6A1] hover:border-emerald-400/70 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
             >
               <Info class="h-3.5 w-3.5" />
               <span>Details</span>
@@ -290,7 +311,7 @@ function getStatusBadgeClass(status: ProjectStatus): string {
               :href="project.repoUrl"
               target="_blank"
               rel="noopener noreferrer"
-              class="btn-fx inline-flex h-8 items-center justify-center gap-1.5 rounded-lg border border-slate-300/80 dark:border-white/15 bg-white/70 dark:bg-white/[0.04] px-2.5 text-xs font-semibold text-slate-800 dark:text-slate-100 hover:border-cyan-400/60 hover:text-cyan-600 dark:hover:text-cyan-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+              class="btn-fx inline-flex h-8 items-center justify-center gap-1.5 rounded-lg border border-slate-300/80 dark:border-white/15 bg-white/70 dark:bg-white/[0.04] px-2.5 text-xs font-semibold text-slate-800 dark:text-[#F4F7F4] hover:border-emerald-400/60 hover:text-emerald-600 dark:hover:text-[#39E6A1] focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
             >
               <Github class="h-3.5 w-3.5" />
               <span>GitHub</span>
@@ -313,7 +334,7 @@ function getStatusBadgeClass(status: ProjectStatus): string {
 
     <ProjectDetailModal
       :project="activeProject"
-      :repo-meta="activeProject ? getRepoMeta(activeProject.title) : null"
+      :repo-meta="activeProject ? getRepoMeta(activeProject.repoUrl) : null"
       @close="closeDetails"
     />
   </section>

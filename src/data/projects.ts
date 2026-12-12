@@ -26,6 +26,9 @@ export interface ProjectItem {
   technologies: string[]
   status: ProjectStatus
   featured: boolean
+  ownership?: 'owned' | 'collaborative'
+  repoOwner?: string
+  contributionNote?: string
   categories: ProjectCategory[]
   /** Animated visual (preferred). */
   visual?: ProjectVisualId
@@ -261,4 +264,91 @@ export const MORE_PROJECTS: ProjectItem[] = [
   },
 ]
 
-export const ALL_PROJECTS: ProjectItem[] = [...FEATURED_PROJECTS, ...MORE_PROJECTS]
+export const COLLABORATIVE_PROJECTS: ProjectItem[] = [
+  {
+    id: 'collab-studenthub',
+    title: 'studenthub',
+    description:
+      'StudentHub — Interactive Digital Bulletin Board for UIT students built collaboratively in Java.',
+    highlights: [
+      'Collaborative team repository owned by cigarePhyoPyaePyaeKhaing',
+      'Verified contributor with public commits in repository history',
+    ],
+    repoUrl: 'https://github.com/cigarePhyoPyaePyaeKhaing/studenthub',
+    liveUrl: 'https://httpsstudenthub.us/',
+    technologies: ['Java'],
+    status: 'Completed',
+    featured: false,
+    ownership: 'collaborative',
+    repoOwner: 'cigarePhyoPyaePyaeKhaing',
+    contributionNote: 'Collaborative Project · Verified Contributor',
+    categories: ['web-apps', 'fullstack'],
+    thumbnailUrl: '/assets/projects/collaborative.svg',
+  },
+  {
+    id: 'collab-astrocareai',
+    title: 'AstroCareAI',
+    description:
+      'NASA Hackathon Practice round collaborative TypeScript project.',
+    highlights: [
+      'Collaborative team repository owned by Harry-Pyae',
+      'Verified contributor with public commits in repository history',
+    ],
+    repoUrl: 'https://github.com/Harry-Pyae/AstroCareAI',
+    liveUrl: 'https://astro-care-ai.vercel.app',
+    technologies: ['TypeScript'],
+    status: 'Completed',
+    featured: false,
+    ownership: 'collaborative',
+    repoOwner: 'Harry-Pyae',
+    contributionNote: 'Collaborative Project · Verified Contributor',
+    categories: ['ai-data', 'web-apps'],
+    thumbnailUrl: '/assets/projects/collaborative.svg',
+  },
+  {
+    id: 'collab-cafe-app',
+    title: 'cafe-app',
+    description:
+      'Collaborative JavaScript web application deployed on Vercel.',
+    highlights: [
+      'Collaborative team repository owned by DevHuang1',
+      'Verified contributor with public commits in repository history',
+    ],
+    repoUrl: 'https://github.com/DevHuang1/cafe-app',
+    liveUrl: 'https://cafe-app-inky.vercel.app',
+    technologies: ['JavaScript'],
+    status: 'Completed',
+    featured: false,
+    ownership: 'collaborative',
+    repoOwner: 'DevHuang1',
+    contributionNote: 'Collaborative Project · Verified Contributor',
+    categories: ['web-apps'],
+    thumbnailUrl: '/assets/projects/collaborative.svg',
+  },
+  {
+    id: 'collab-disasterlink-sea',
+    title: 'DisasterLink_SEA',
+    description:
+      'Collaborative Vue web application built with the DevGuild-mm team.',
+    highlights: [
+      'Collaborative team repository owned by DevGuild-mm',
+      'Verified contributor with public commits in repository history',
+    ],
+    repoUrl: 'https://github.com/DevGuild-mm/DisasterLink_SEA',
+    liveUrl: null,
+    technologies: ['Vue'],
+    status: 'In Progress',
+    featured: false,
+    ownership: 'collaborative',
+    repoOwner: 'DevGuild-mm',
+    contributionNote: 'Collaborative Project · Verified Contributor',
+    categories: ['web-apps', 'fullstack'],
+    thumbnailUrl: '/assets/projects/collaborative.svg',
+  },
+]
+
+export const ALL_PROJECTS: ProjectItem[] = [
+  ...FEATURED_PROJECTS,
+  ...MORE_PROJECTS,
+  ...COLLABORATIVE_PROJECTS,
+]

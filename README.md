@@ -74,4 +74,4 @@ npm run build
 
 ## Deployment
 
-- **Planned Hosting Target**: Vercel (not yet deployed).
+- **Planned Hosting Target**: Vercel 

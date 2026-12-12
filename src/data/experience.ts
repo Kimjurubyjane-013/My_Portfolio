@@ -17,7 +17,9 @@ export interface InternshipExperienceItem {
 export interface OpportunityItem {
   id: string
   title: string
-  status: 'SELECTED'
+  status: 'Selected'
+  imageUrl: string
+  imageAlt: string
   summary: string
 }
 
@@ -49,10 +51,12 @@ export const INTERNSHIP_EXPERIENCE: InternshipExperienceItem[] = [
 
 export const SELECTED_OPPORTUNITIES: OpportunityItem[] = [
   {
-    id: 'kbz-hackathon-bootcamp',
-    title: 'KBZ Hackathon Bootcamp',
-    status: 'SELECTED',
+    id: 'kbz-appcube-bootcamp',
+    title: 'KBZ AppCube Bootcamp',
+    status: 'Selected',
+    imageUrl: '/assets/experience/kbz-appcube-bootcamp.jpg',
+    imageAlt: 'KBZ AppCube Developers Bootcamp with Hackathon visual',
     summary:
-      'Selected for the KBZ Hackathon Bootcamp. Listed as a selected opportunity pending program start.',
+      'Selected for the KBZ AppCube Bootcamp. Listed strictly as a selected opportunity pending program start.',
   },
 ]

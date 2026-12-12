@@ -43,14 +43,14 @@ useModalFocus(
       >
         <div
           ref="modalRef"
-          class="relative w-full max-w-4xl max-h-[92vh] overflow-y-auto rounded-3xl glass-card p-5 sm:p-6 shadow-2xl border border-cyan-500/25"
+          class="relative w-full max-w-4xl max-h-[92vh] overflow-y-auto rounded-3xl glass-card p-5 sm:p-6 shadow-2xl border border-emerald-500/25"
         >
           <!-- Modal Header -->
           <div class="flex items-start justify-between gap-4 mb-4">
             <div class="space-y-1">
               <div class="flex flex-wrap items-center gap-2">
                 <span
-                  class="inline-block rounded-md bg-cyan-500/15 border border-cyan-500/30 px-2.5 py-0.5 font-mono text-[11px] font-medium text-cyan-600 dark:text-cyan-300"
+                  class="inline-block rounded-md bg-emerald-500/15 border border-emerald-500/30 px-2.5 py-0.5 font-mono text-[11px] font-medium text-emerald-600 dark:text-emerald-300"
                 >
                   {{ certificate.category }}
                 </span>
@@ -63,7 +63,7 @@ useModalFocus(
                 {{ certificate.title }}
               </h3>
               <p class="flex items-center gap-1.5 text-xs sm:text-sm text-slate-500 dark:text-slate-400">
-                <Building2 class="h-4 w-4 text-cyan-500" />
+                <Building2 class="h-4 w-4 text-emerald-500" />
                 <span>{{ certificate.organization }}</span>
               </p>
             </div>
@@ -71,7 +71,7 @@ useModalFocus(
               ref="closeButtonRef"
               type="button"
               @click="emit('close')"
-              class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-slate-200 dark:border-white/15 bg-white/70 dark:bg-white/5 text-slate-700 dark:text-slate-200 hover:border-cyan-400 hover:text-cyan-500 transition-colors cursor-pointer"
+              class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-slate-200 dark:border-white/15 bg-white/70 dark:bg-white/5 text-slate-700 dark:text-slate-200 hover:border-emerald-400 hover:text-emerald-500 transition-colors cursor-pointer"
               aria-label="Close certificate preview"
             >
               <X class="h-5 w-5" />
@@ -80,7 +80,7 @@ useModalFocus(
 
           <!-- Enlarged Original Certificate Image -->
           <div
-            class="relative w-full overflow-hidden rounded-2xl border border-cyan-500/20 bg-slate-950/90 p-2 sm:p-3 flex items-center justify-center"
+            class="relative w-full overflow-hidden rounded-2xl border border-emerald-500/20 bg-slate-950/90 p-2 sm:p-3 flex items-center justify-center"
           >
             <img
               :src="certificate.imageUrl"
