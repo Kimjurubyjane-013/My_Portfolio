@@ -5,6 +5,7 @@ export interface CertificateItem {
   category: 'Coursework' | 'Hackathon' | 'Networking'
   statusLabel?: string
   date: string
+  description: string
   imageUrl: string
 }
 
@@ -20,6 +21,8 @@ export const CERTIFICATES: CertificateItem[] = [
     category: 'Coursework',
     statusLabel: 'Completed',
     date: 'Nov 22, 2026',
+    description:
+      'Completed the ASEAN-HEAD AI Career Readiness Training program organized by the ASEAN Foundation and supported by LinkedIn.',
     imageUrl: '/assets/certificates/ai-career-readiness-training.jpg',
   },
   {
@@ -29,6 +32,8 @@ export const CERTIFICATES: CertificateItem[] = [
     category: 'Hackathon',
     statusLabel: 'Participated',
     date: 'Nov 14–15, 2026',
+    description:
+      'Awarded Galactic Problem Solver recognition for participating in the 2026 NASA Space Apps Challenge.',
     imageUrl: '/assets/certificates/nasa-space-apps-2026.jpg',
   },
   {
@@ -38,6 +43,8 @@ export const CERTIFICATES: CertificateItem[] = [
     category: 'Coursework',
     statusLabel: 'Completed',
     date: 'May 17, 2026',
+    description:
+      'Foundational Python programming course covering core syntax, data structures, and problem-solving scripts.',
     imageUrl: '/assets/certificates/crash-course-python.jpg',
   },
   {
@@ -47,6 +54,8 @@ export const CERTIFICATES: CertificateItem[] = [
     category: 'Coursework',
     statusLabel: 'Completed',
     date: 'May 17, 2026',
+    description:
+      'University coursework focused on Java problem solving, control flow, strings, and structured software logic.',
     imageUrl: '/assets/certificates/java-programming.jpg',
   },
   {
@@ -56,6 +65,8 @@ export const CERTIFICATES: CertificateItem[] = [
     category: 'Coursework',
     statusLabel: 'Completed',
     date: 'Nov 1, 2026',
+    description:
+      'Cisco Networking Academy coursework introducing data science workflows and Python-based data analysis.',
     imageUrl: '/assets/certificates/data-science-essentials-python.jpg',
   },
   {
@@ -65,6 +76,8 @@ export const CERTIFICATES: CertificateItem[] = [
     category: 'Networking',
     statusLabel: 'Completed',
     date: 'Nov 2, 2026',
+    description:
+      'Core computer networking concepts including IP addressing, network protocols, and local connectivity.',
     imageUrl: '/assets/certificates/networking-basics.jpg',
   },
   {
@@ -74,6 +87,8 @@ export const CERTIFICATES: CertificateItem[] = [
     category: 'Networking',
     statusLabel: 'Completed',
     date: 'Jul 14, 2026',
+    description:
+      'Structured study of network architecture layers, routing concepts, and modern infrastructure design.',
     imageUrl: '/assets/certificates/network-architecture-fundamentals.jpg',
   },
   {
@@ -83,6 +98,8 @@ export const CERTIFICATES: CertificateItem[] = [
     category: 'Networking',
     statusLabel: 'Completed',
     date: 'Nov 1, 2026',
+    description:
+      'Hands-on network simulation fundamentals using Cisco Packet Tracer to model and test topologies.',
     imageUrl: '/assets/certificates/cisco-packet-tracer.jpg',
   },
   {
@@ -92,6 +109,8 @@ export const CERTIFICATES: CertificateItem[] = [
     category: 'Hackathon',
     statusLabel: 'Participated',
     date: 'Oct 24, 2026',
+    description:
+      'Participated in the UNESCO Youth Hackathon 2026 focused on youth-led technology solutions.',
     imageUrl: '/assets/certificates/unesco-youth-hackathon-2026.jpg',
   },
   {
@@ -101,6 +120,8 @@ export const CERTIFICATES: CertificateItem[] = [
     category: 'Hackathon',
     statusLabel: 'Participated',
     date: 'Aug 27–30, 2026',
+    description:
+      'Participated in IBM Dev Day: Bob in Action virtual developer event and hackathon sprint.',
     imageUrl: '/assets/certificates/ibm-bob-in-action-2026.png',
   },
   {
@@ -110,6 +131,8 @@ export const CERTIFICATES: CertificateItem[] = [
     category: 'Coursework',
     statusLabel: 'Completed',
     date: 'Dec 25, 2025',
+    description:
+      'Completed object-oriented programming coursework in Java covering classes, inheritance, and encapsulation.',
     imageUrl: '/assets/certificates/java-oop-course.jpg',
   },
 ]

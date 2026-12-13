@@ -34,10 +34,9 @@ function getStatusBadgeClass(status: ExperienceStatus): string {
   }
 }
 
-function getCardHighlight(item: ExperienceCardItem): string | null {
-  if (item.id === 'datheon-ml-ds') return '9.4 / 10 · Grade A+ (Distinction)'
-  if (item.id === 'nasa-space-apps-2026') return 'Galactic Problem Solver'
-  if (item.achievements?.length) return item.achievements[0]
+function getCardResult(item: ExperienceCardItem): string | null {
+  if (item.id === 'datheon-ml-ds') return 'Result: 9.4 / 10 — Grade A+ (Distinction)'
+  if (item.id === 'nasa-space-apps-2026') return 'Recognition: Galactic Problem Solver'
   return null
 }
 </script>
@@ -55,7 +54,7 @@ function getCardHighlight(item: ExperienceCardItem): string | null {
             Internships, Bootcamps &amp; <span class="gradient-text">Achievements</span>
           </h2>
           <p class="mt-1.5 text-sm text-slate-600 dark:text-[#94A3B8]">
-            Verified virtual internship performance, bootcamp selections, and technical training records.
+            Verified virtual internship, bootcamp selections, and technical training milestones.
           </p>
         </div>
 
@@ -70,8 +69,8 @@ function getCardHighlight(item: ExperienceCardItem): string | null {
         </button>
       </div>
 
-      <!-- Balanced Responsive Grid -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+      <!-- Compact Description-Only Information Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
         <article
           v-for="item in EXPERIENCE_RECORDS"
           :key="item.id"
@@ -84,14 +83,20 @@ function getCardHighlight(item: ExperienceCardItem): string | null {
           class="group glass-card glass-card-hover rounded-2xl p-4 sm:p-5 h-full flex flex-col justify-between cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
         >
           <div>
-            <!-- Category & Exact Status -->
+            <!-- Category Icon + Status Badge -->
             <div class="mb-3 flex items-center justify-between gap-2">
-              <span class="inline-flex items-center gap-1.5 font-mono text-[10.5px] font-semibold uppercase tracking-[0.12em] text-slate-600 dark:text-[#94A3B8]">
-                <Briefcase v-if="item.id === 'datheon-ml-ds'" class="h-3.5 w-3.5 text-blue-500" />
-                <Award v-else-if="item.status === 'Completed' || item.status === 'Participated'" class="h-3.5 w-3.5 text-blue-500" />
-                <Sparkles v-else class="h-3.5 w-3.5 text-violet-500" />
-                <span>{{ item.categoryLabel }}</span>
-              </span>
+              <div class="flex items-center gap-2 min-w-0">
+                <span
+                  class="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-blue-400/25 bg-blue-500/10 text-blue-600 dark:text-[#60A5FA]"
+                >
+                  <Briefcase v-if="item.id === 'datheon-ml-ds'" class="h-3.5 w-3.5" />
+                  <Award v-else-if="item.status === 'Completed' || item.status === 'Participated'" class="h-3.5 w-3.5" />
+                  <Sparkles v-else class="h-3.5 w-3.5 text-violet-500 dark:text-[#A78BFA]" />
+                </span>
+                <span class="font-mono text-[10.5px] font-semibold uppercase tracking-[0.12em] text-slate-600 dark:text-[#94A3B8] truncate">
+                  {{ item.categoryLabel }}
+                </span>
+              </div>
 
               <span
                 class="inline-flex shrink-0 items-center gap-1 rounded-full border px-2.5 py-0.5 text-[10.5px] font-semibold"
@@ -102,19 +107,6 @@ function getCardHighlight(item: ExperienceCardItem): string | null {
               </span>
             </div>
 
-            <!-- Uniform Image Frame (object-contain prevents poster/document cropping) -->
-            <div
-              v-if="item.imageUrl"
-              class="mb-3.5 aspect-[4/3] w-full overflow-hidden rounded-xl border border-slate-200/80 dark:border-white/10 bg-slate-100/90 dark:bg-[#0D1220] p-2 flex items-center justify-center"
-            >
-              <img
-                :src="item.imageUrl"
-                :alt="item.imageAlt || item.title"
-                loading="lazy"
-                class="h-full w-full rounded-lg object-contain object-center transition-transform duration-300 group-hover:scale-[1.02]"
-              />
-            </div>
-
             <p class="font-mono text-[11px] font-medium text-blue-600 dark:text-[#60A5FA] truncate">
               {{ item.organization }}
             </p>
@@ -123,27 +115,27 @@ function getCardHighlight(item: ExperienceCardItem): string | null {
               {{ item.title }}
             </h3>
 
-            <p class="mt-1.5 text-xs leading-relaxed text-slate-600 dark:text-[#94A3B8] line-clamp-2">
+            <p class="mt-2 text-xs leading-relaxed text-slate-600 dark:text-[#94A3B8] line-clamp-3">
               {{ item.summary }}
             </p>
 
             <div
-              v-if="getCardHighlight(item)"
-              class="mt-2.5 inline-flex max-w-full items-center gap-1.5 rounded-lg border border-violet-400/25 bg-violet-500/10 px-2.5 py-1 text-[11px] font-medium text-violet-700 dark:text-[#A78BFA]"
+              v-if="getCardResult(item)"
+              class="mt-3 inline-flex max-w-full items-center gap-1.5 rounded-lg border border-violet-400/25 bg-violet-500/10 px-2.5 py-1 text-[11px] font-medium text-violet-700 dark:text-[#A78BFA]"
             >
               <Award class="h-3 w-3 shrink-0" />
-              <span class="truncate">{{ getCardHighlight(item) }}</span>
+              <span class="truncate">{{ getCardResult(item) }}</span>
             </div>
           </div>
 
-          <div class="mt-3.5 pt-2.5 border-t border-slate-200/70 dark:border-white/10 flex items-center justify-between gap-2 text-xs font-semibold text-blue-600 dark:text-[#60A5FA]">
+          <div class="mt-4 pt-2.5 border-t border-slate-200/70 dark:border-white/10 flex items-center justify-between gap-2 text-xs font-semibold text-blue-600 dark:text-[#60A5FA]">
             <span class="inline-flex items-center gap-1 group-hover:translate-x-0.5 transition-transform">
               <span>View Details</span>
               <ArrowUpRight class="h-3.5 w-3.5" />
             </span>
             <span
               v-if="item.dateOrDuration"
-              class="font-mono text-[10px] font-normal text-slate-500 dark:text-[#94A3B8] truncate max-w-[55%]"
+              class="font-mono text-[10px] font-normal text-slate-500 dark:text-[#94A3B8] truncate max-w-[58%]"
             >
               {{ item.dateOrDuration }}
             </span>
