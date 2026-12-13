@@ -32,7 +32,7 @@ export interface ProfileConfig {
 export const PROFILE: ProfileConfig = {
   name: 'Jue Hnin Pwint Tun',
   initials: 'JH',
-  roleLabel: 'CS Student',
+  roleLabel: 'Software Engineering Student',
   careerDirection: 'Aspiring Software Systems Engineer',
   university: 'University of Information Technology (UIT)',
   universityShort: 'UIT',
@@ -42,9 +42,9 @@ export const PROFILE: ProfileConfig = {
   location: 'Yangon, Myanmar',
   careerInterest: 'Software Systems, Agentic AI Engineering, Cloud (AWS) & DevOps',
   heroSummary:
-    'CS Student at UIT and Aspiring Software Systems Engineer building practical software, exploring Agentic AI Engineering, Cloud Computing (AWS), DevOps, Linux, and Python.',
+    'Software Engineering Student at UIT and Aspiring Software Systems Engineer building practical software, exploring Agentic AI Engineering, Cloud & DevOps, Linux, Networking, and AI/Data Science.',
   aboutText:
-    "I'm a CS Student pursuing a Bachelor of Information Technology (2024–2028) at the University of Information Technology (UIT) with a 3.93 / 4.0 GPA. As an Aspiring Software Systems Engineer, I learn through hands-on projects across Software Development, Agentic AI Engineering, Linux & Networking, and Cloud & DevOps Foundations.",
+    "I'm a Software Engineering Student pursuing a Bachelor of Information Technology (2024–2028) at the University of Information Technology (UIT) with a 3.93 / 4.0 GPA. As an Aspiring Software Systems Engineer, I learn through hands-on projects across Software Development, Software Systems, Agentic AI Engineering, Linux & Networking, AI/Data Science, and Cloud & DevOps Foundations.",
   tagline: 'Always learning. Always improving.',
   languages: [
     { name: 'Myanmar', level: 'Fluent' },

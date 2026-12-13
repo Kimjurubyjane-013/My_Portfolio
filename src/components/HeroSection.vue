@@ -41,9 +41,9 @@ const emit = defineEmits<{
             <p
               class="font-display text-base sm:text-lg font-semibold text-slate-800 dark:text-[#F1F5F9]"
             >
-              {{ PROFILE.careerDirection }}
-              <span class="mx-1.5 text-blue-500 dark:text-[#60A5FA]">·</span>
-              <span class="text-slate-600 dark:text-[#94A3B8] font-medium">{{ PROFILE.roleLabel }} at {{ PROFILE.universityShort }}</span>
+              {{ PROFILE.roleLabel }}
+              <span class="mx-1.5 text-blue-500 dark:text-[#60A5FA]">|</span>
+              <span class="text-slate-600 dark:text-[#94A3B8] font-medium">{{ PROFILE.careerDirection }}</span>
             </p>
           </div>
 
