@@ -88,13 +88,13 @@ function closeModal() {
           <div>
             <!-- Original Certificate Thumbnail (No Cropping) -->
             <div
-              class="relative aspect-[4/3] w-full overflow-hidden rounded-xl border border-slate-200/80 dark:border-white/10 bg-slate-900/5 dark:bg-[#0D1220] p-1.5 flex items-center justify-center"
+              class="relative aspect-[4/3] w-full overflow-hidden rounded-xl border border-slate-200/80 dark:border-white/10 bg-slate-100/90 dark:bg-[#0D1220] p-2 flex items-center justify-center"
             >
               <img
                 :src="cert.imageUrl"
                 :alt="cert.title"
                 loading="lazy"
-                class="h-full w-full rounded-lg object-contain transition-transform duration-300 group-hover:scale-[1.02]"
+                class="h-full w-full rounded-lg object-contain object-center transition-transform duration-300 group-hover:scale-[1.02]"
               />
               <div
                 class="absolute top-2.5 right-2.5 flex h-7 w-7 items-center justify-center rounded-lg bg-slate-950/75 text-slate-100 opacity-0 backdrop-blur-md transition-opacity duration-200 group-hover:opacity-100"

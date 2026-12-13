@@ -125,12 +125,12 @@ const statusBadgeClass = computed(() => {
           <!-- Optional Evidence / Poster / Certificate Preview -->
           <div
             v-if="item.imageUrl"
-            class="mb-4 overflow-hidden rounded-2xl border border-slate-200/80 dark:border-slate-700/60 bg-[#0D1220] p-2 flex items-center justify-center"
+            class="mb-4 overflow-hidden rounded-2xl border border-slate-200/80 dark:border-slate-700/60 bg-slate-100/90 dark:bg-[#0D1220] p-2 flex items-center justify-center"
           >
             <img
               :src="item.imageUrl"
               :alt="item.imageAlt || item.title"
-              class="max-h-[48vh] w-auto max-w-full rounded-xl object-contain"
+              class="max-h-[48vh] w-auto max-w-full rounded-xl object-contain object-center"
             />
           </div>
 

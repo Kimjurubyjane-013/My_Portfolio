@@ -80,12 +80,12 @@ useModalFocus(
 
           <!-- Enlarged Original Certificate Image -->
           <div
-            class="relative w-full overflow-hidden rounded-2xl border border-blue-500/20 bg-slate-950/90 p-2 sm:p-3 flex items-center justify-center"
+            class="relative w-full overflow-hidden rounded-2xl border border-blue-500/20 bg-slate-100/90 dark:bg-slate-950/90 p-2 sm:p-3 flex items-center justify-center"
           >
             <img
               :src="certificate.imageUrl"
               :alt="certificate.title"
-              class="max-h-[70vh] w-auto max-w-full rounded-xl object-contain"
+              class="max-h-[70vh] w-auto max-w-full rounded-xl object-contain object-center"
             />
           </div>
         </div>

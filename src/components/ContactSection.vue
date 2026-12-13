@@ -28,7 +28,7 @@ const emit = defineEmits<{
               </div>
               <div>
                 <p class="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-blue-600 dark:text-[#60A5FA]">
-                  06 // Contact
+                  07 // Contact
                 </p>
                 <h2 class="font-display text-2xl sm:text-3xl font-bold tracking-tight text-slate-950 dark:text-[#F1F5F9]">
                   Let’s <span class="gradient-text">Connect</span>

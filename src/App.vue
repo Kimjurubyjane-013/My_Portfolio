@@ -10,6 +10,7 @@ import ExperienceSection from './components/ExperienceSection.vue'
 import SkillsSection from './components/SkillsSection.vue'
 import SkillsPage from './components/SkillsPage.vue'
 import ProjectsSection from './components/ProjectsSection.vue'
+import HomeCertificatesSection from './components/HomeCertificatesSection.vue'
 import LearningSection from './components/LearningSection.vue'
 import CertificatesSection from './components/CertificatesSection.vue'
 import InternshipSection from './components/InternshipSection.vue'
@@ -140,6 +141,7 @@ onUnmounted(() => {
           <ExperienceSection @navigate="handleNavigate" />
           <SkillsSection @navigate="handleNavigate" />
           <ProjectsSection />
+          <HomeCertificatesSection @navigate="handleNavigate" />
           <LearningSection />
           <ContactSection @navigate="handleNavigate" />
         </template>

@@ -8,7 +8,7 @@ import { CURRENTLY_LEARNING } from '../data/learning'
     <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
       <div class="mb-7 max-w-2xl">
         <p class="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-blue-600 dark:text-[#60A5FA]">
-          05 // Currently Learning
+          06 // Currently Learning
         </p>
         <h2 class="mt-1.5 font-display text-2xl sm:text-3xl font-bold tracking-tight text-slate-950 dark:text-[#F1F5F9]">
           Active Study &amp; <span class="gradient-text">Technical Exploration</span>
