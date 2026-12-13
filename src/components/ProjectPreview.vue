@@ -8,6 +8,10 @@ import FourTasksVisual from './visuals/FourTasksVisual.vue'
 import AiPythonVisual from './visuals/AiPythonVisual.vue'
 import FlightNavVisual from './visuals/FlightNavVisual.vue'
 import TaskBoardVisual from './visuals/TaskBoardVisual.vue'
+import StudentHubVisual from './visuals/StudentHubVisual.vue'
+import AstroCareVisual from './visuals/AstroCareVisual.vue'
+import CafeAppVisual from './visuals/CafeAppVisual.vue'
+import DisasterLinkVisual from './visuals/DisasterLinkVisual.vue'
 
 const props = defineProps<{
   title: string
@@ -23,6 +27,10 @@ const VISUALS: Record<ProjectVisualId, Component> = {
   'ai-python': AiPythonVisual,
   'flight-nav': FlightNavVisual,
   'task-board': TaskBoardVisual,
+  studenthub: StudentHubVisual,
+  astrocare: AstroCareVisual,
+  'cafe-app': CafeAppVisual,
+  'disaster-link': DisasterLinkVisual,
 }
 
 const visualComponent = computed(() => (props.visual ? VISUALS[props.visual] : null))
@@ -30,9 +38,8 @@ const visualComponent = computed(() => (props.visual ? VISUALS[props.visual] : n
 
 <template>
   <div
-    class="relative aspect-video w-full overflow-hidden rounded-xl border border-slate-200/80 dark:border-white/10 bg-[#050816]"
+    class="relative aspect-video w-full overflow-hidden rounded-xl border border-slate-200/80 dark:border-slate-700/60 bg-[#080B12]"
   >
-    <!-- Inner layer scales on hover; the frame stays fixed so the layout never shifts -->
     <div
       class="absolute inset-0 transition-transform duration-500 ease-out will-change-transform group-hover:scale-[1.04]"
     >
@@ -45,7 +52,7 @@ const visualComponent = computed(() => (props.visual ? VISUALS[props.visual] : n
       />
     </div>
     <div
-      class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#050816]/30 via-transparent to-transparent"
+      class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#080B12]/30 via-transparent to-transparent"
       aria-hidden="true"
     />
   </div>

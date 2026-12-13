@@ -24,7 +24,6 @@ export interface ProfileConfig {
   linkedinUrl: string
   email: string
   cvUrl: string
-  avatarUrl: string
 }
 
 /**
@@ -57,5 +56,4 @@ export const PROFILE: ProfileConfig = {
   linkedinUrl: 'https://www.linkedin.com/in/jue-hnin-pwint-tun-42854740b/',
   email: 'juehninnpwint@gmail.com',
   cvUrl: '/Jue_Hnin_Pwint_Tun_CV.pdf',
-  avatarUrl: '/assets/developer-avatar.svg',
 }

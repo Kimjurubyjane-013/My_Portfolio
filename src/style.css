@@ -8,25 +8,27 @@
     --font-display: 'Space Grotesk', 'Inter', system-ui, sans-serif;
     --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
 
-    --bg-primary: #f5f8f6;
+    --bg-primary: #f8fafc;
+    --bg-secondary: #f1f5f9;
     --bg-surface: #ffffff;
-    --bg-surface-2: #edf3ef;
-    --accent-primary: #059669;
-    --accent-secondary: #10b981;
-    --text-primary: #0c1410;
-    --text-secondary: #4a5d52;
-    --border-subtle: rgba(12, 20, 16, 0.09);
+    --bg-surface-2: #e2e8f0;
+    --accent-primary: #2563eb;
+    --accent-secondary: #7c3aed;
+    --text-primary: #0f172a;
+    --text-secondary: #475569;
+    --border-subtle: rgba(15, 23, 42, 0.09);
   }
 
   html.dark {
-    --bg-primary: #080B09;
-    --bg-surface: #101713;
-    --bg-surface-2: #151F19;
-    --accent-primary: #00D084;
-    --accent-secondary: #39E6A1;
-    --text-primary: #F4F7F4;
-    --text-secondary: #A4B2A8;
-    --border-subtle: rgba(164, 178, 168, 0.14);
+    --bg-primary: #080B12;
+    --bg-secondary: #0D1220;
+    --bg-surface: #121A2B;
+    --bg-surface-2: #182238;
+    --accent-primary: #60A5FA;
+    --accent-secondary: #A78BFA;
+    --text-primary: #F1F5F9;
+    --text-secondary: #94A3B8;
+    --border-subtle: rgba(148, 163, 184, 0.14);
   }
 
   html {
@@ -51,23 +53,23 @@
   }
 }
 
-/* Surface cards & restrained emerald design system */
+/* Midnight Graphite surface cards */
 .glass-card {
-  background: rgba(255, 255, 255, 0.86);
+  background: rgba(255, 255, 255, 0.88);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   border: 1px solid var(--border-subtle);
   box-shadow:
-    0 10px 30px -12px rgba(8, 11, 9, 0.08),
+    0 10px 30px -12px rgba(8, 11, 18, 0.08),
     inset 0 1px 0 rgba(255, 255, 255, 0.7);
 }
 
 html.dark .glass-card {
-  background: linear-gradient(155deg, rgba(16, 23, 19, 0.9), rgba(21, 31, 25, 0.82));
-  border: 1px solid rgba(164, 178, 168, 0.14);
+  background: linear-gradient(155deg, rgba(18, 26, 43, 0.92), rgba(24, 34, 56, 0.84));
+  border: 1px solid rgba(148, 163, 184, 0.14);
   box-shadow:
     0 16px 40px -18px rgba(0, 0, 0, 0.85),
-    inset 0 1px 0 rgba(244, 247, 244, 0.04);
+    inset 0 1px 0 rgba(241, 245, 249, 0.04);
 }
 
 .glass-card-hover {
@@ -78,19 +80,19 @@ html.dark .glass-card {
 
 .glass-card-hover:hover {
   transform: translateY(-3px);
-  border-color: rgba(5, 150, 105, 0.35);
-  box-shadow: 0 16px 36px -14px rgba(0, 208, 132, 0.14);
+  border-color: rgba(37, 99, 235, 0.35);
+  box-shadow: 0 16px 36px -14px rgba(96, 165, 250, 0.16);
 }
 
 html.dark .glass-card-hover:hover {
-  border-color: rgba(0, 208, 132, 0.36);
+  border-color: rgba(96, 165, 250, 0.38);
   box-shadow:
     0 20px 44px -16px rgba(0, 0, 0, 0.9),
-    0 0 22px -6px rgba(0, 208, 132, 0.16);
+    0 0 22px -6px rgba(96, 165, 250, 0.18);
 }
 
 .gradient-text {
-  background: linear-gradient(135deg, #00D084 0%, #39E6A1 55%, #14b8a6 100%);
+  background: linear-gradient(135deg, #60A5FA 0%, #818CF8 55%, #A78BFA 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -98,7 +100,7 @@ html.dark .glass-card-hover:hover {
 
 .gradient-border-btn {
   position: relative;
-  background: linear-gradient(135deg, rgba(0, 208, 132, 0.14), rgba(57, 230, 161, 0.12));
+  background: linear-gradient(135deg, rgba(96, 165, 250, 0.14), rgba(167, 139, 250, 0.12));
 }
 
 @keyframes floatSlow {
@@ -152,12 +154,12 @@ html.dark .glass-card-hover:hover {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(164, 178, 168, 0.3);
+  background: rgba(148, 163, 184, 0.3);
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(0, 208, 132, 0.55);
+  background: rgba(96, 165, 250, 0.55);
 }
 
 /* ---------- Global micro-interactions ---------- */
@@ -196,7 +198,7 @@ html.dark .glass-card-hover:hover {
 }
 
 .btn-glow:hover {
-  box-shadow: 0 10px 26px -10px rgba(0, 208, 132, 0.45);
+  box-shadow: 0 10px 26px -10px rgba(96, 165, 250, 0.45);
   filter: brightness(1.05);
 }
 
@@ -209,8 +211,8 @@ html.dark .glass-card-hover:hover {
 
 .skill-card:hover {
   transform: translateY(-2px);
-  border-color: rgba(0, 208, 132, 0.4);
-  box-shadow: 0 12px 26px -14px rgba(0, 208, 132, 0.25);
+  border-color: rgba(96, 165, 250, 0.42);
+  box-shadow: 0 12px 26px -14px rgba(96, 165, 250, 0.25);
 }
 
 .viz-svg {

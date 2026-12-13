@@ -38,14 +38,14 @@ function closeModal() {
           <button
             type="button"
             @click="emit('back')"
-            class="inline-flex items-center gap-2 rounded-xl glass-card px-3.5 py-2 text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-200 hover:border-emerald-400/50 hover:text-emerald-600 dark:hover:text-emerald-300 transition-colors cursor-pointer"
+            class="inline-flex items-center gap-2 rounded-xl glass-card px-3.5 py-2 text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-200 hover:border-blue-400/50 hover:text-blue-600 dark:hover:text-blue-300 transition-colors cursor-pointer"
           >
             <ArrowLeft class="h-4 w-4" />
             <span>Back to Portfolio</span>
           </button>
 
           <div>
-            <p class="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-emerald-600 dark:text-emerald-400">
+            <p class="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-blue-600 dark:text-blue-400">
               Certificate Gallery
             </p>
             <h1 class="mt-1 font-display text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-slate-950 dark:text-white">
@@ -67,8 +67,8 @@ function closeModal() {
             class="rounded-xl px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer"
             :class="
               selectedFilter === cat
-                ? 'bg-gradient-to-r from-[#00D084] to-[#39E6A1] text-[#080B09] shadow-sm'
-                : 'glass-card text-slate-600 dark:text-[#A4B2A8] hover:text-slate-950 dark:hover:text-[#F4F7F4]'
+                ? 'bg-gradient-to-r from-blue-500 to-violet-500 text-white shadow-sm'
+                : 'glass-card text-slate-600 dark:text-[#94A3B8] hover:text-slate-950 dark:hover:text-[#F1F5F9]'
             "
           >
             {{ cat }}
@@ -83,12 +83,12 @@ function closeModal() {
           :key="cert.id"
           type="button"
           @click="openModal(cert)"
-          class="group text-left glass-card rounded-2xl p-3.5 sm:p-4 flex flex-col justify-between transition-all duration-200 hover:-translate-y-0.5 hover:border-emerald-400/45 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
+          class="group text-left glass-card rounded-2xl p-3.5 sm:p-4 flex flex-col justify-between transition-all duration-200 hover:-translate-y-0.5 hover:border-blue-400/45 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
         >
           <div>
             <!-- Original Certificate Thumbnail (No Cropping) -->
             <div
-              class="relative aspect-[4/3] w-full overflow-hidden rounded-xl border border-slate-200/80 dark:border-white/10 bg-slate-900/5 dark:bg-[#0d1410] p-1.5 flex items-center justify-center"
+              class="relative aspect-[4/3] w-full overflow-hidden rounded-xl border border-slate-200/80 dark:border-white/10 bg-slate-900/5 dark:bg-[#0D1220] p-1.5 flex items-center justify-center"
             >
               <img
                 :src="cert.imageUrl"
@@ -108,35 +108,35 @@ function closeModal() {
               <div class="flex items-center justify-between gap-2">
                 <div class="flex flex-wrap items-center gap-1.5">
                   <span
-                    class="rounded-md bg-emerald-500/12 border border-emerald-500/25 px-2 py-0.5 font-mono text-[10px] font-medium text-emerald-700 dark:text-[#39E6A1]"
+                    class="rounded-md bg-blue-500/12 border border-blue-500/25 px-2 py-0.5 font-mono text-[10px] font-medium text-blue-700 dark:text-[#A78BFA]"
                   >
                     {{ cert.category }}
                   </span>
                   <span
                     v-if="cert.statusLabel"
-                    class="rounded-md bg-teal-500/10 border border-teal-500/25 px-2 py-0.5 font-mono text-[10px] font-medium text-teal-700 dark:text-teal-300"
+                    class="rounded-md bg-violet-500/10 border border-violet-500/25 px-2 py-0.5 font-mono text-[10px] font-medium text-violet-700 dark:text-violet-300"
                   >
                     {{ cert.statusLabel }}
                   </span>
                 </div>
-                <span class="inline-flex items-center gap-1 font-mono text-[10.5px] text-slate-500 dark:text-[#A4B2A8]">
+                <span class="inline-flex items-center gap-1 font-mono text-[10.5px] text-slate-500 dark:text-[#94A3B8]">
                   <Calendar class="h-3 w-3" />
                   {{ cert.date }}
                 </span>
               </div>
 
-              <h2 class="font-display text-sm sm:text-base font-bold leading-snug text-slate-900 dark:text-white group-hover:text-emerald-600 dark:group-hover:text-emerald-300 transition-colors">
+              <h2 class="font-display text-sm sm:text-base font-bold leading-snug text-slate-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-300 transition-colors">
                 {{ cert.title }}
               </h2>
 
               <p class="flex items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400">
-                <Building2 class="h-3.5 w-3.5 shrink-0 text-emerald-500/80" />
+                <Building2 class="h-3.5 w-3.5 shrink-0 text-blue-500/80" />
                 <span class="truncate">{{ cert.organization }}</span>
               </p>
             </div>
           </div>
 
-          <div class="mt-3 pt-2.5 border-t border-slate-200/70 dark:border-white/10 flex items-center justify-between text-xs font-medium text-emerald-600 dark:text-emerald-400">
+          <div class="mt-3 pt-2.5 border-t border-slate-200/70 dark:border-white/10 flex items-center justify-between text-xs font-medium text-blue-600 dark:text-blue-400">
             <span>View certificate</span>
             <Expand class="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
           </div>

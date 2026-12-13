@@ -57,10 +57,10 @@ export const SKILL_ICON_MAP: Record<SkillIconName, Component> = {
 export function getSkillAccentClasses(accent: SkillItem['accent']): string {
   switch (accent) {
     case 'cyan':
-      return 'text-emerald-600 dark:text-[#00D084] bg-emerald-500/10 border-emerald-500/25 group-hover:border-emerald-400/60 group-hover:bg-emerald-500/15'
+      return 'text-blue-600 dark:text-[#60A5FA] bg-blue-500/10 border-blue-500/25 group-hover:border-blue-400/60 group-hover:bg-blue-500/15'
     case 'blue':
-      return 'text-teal-600 dark:text-teal-400 bg-teal-500/10 border-teal-500/25 group-hover:border-teal-400/60 group-hover:bg-teal-500/15'
+      return 'text-violet-600 dark:text-violet-400 bg-violet-500/10 border-violet-500/25 group-hover:border-violet-400/60 group-hover:bg-violet-500/15'
     case 'purple':
-      return 'text-emerald-700 dark:text-[#39E6A1] bg-emerald-500/10 border-emerald-500/25 group-hover:border-emerald-400/60 group-hover:bg-emerald-500/15'
+      return 'text-blue-700 dark:text-[#A78BFA] bg-blue-500/10 border-blue-500/25 group-hover:border-blue-400/60 group-hover:bg-blue-500/15'
   }
 }

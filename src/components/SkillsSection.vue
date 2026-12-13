@@ -20,13 +20,13 @@ const previewSkills = PREVIEW_SKILL_NAMES.map((name) => allSkills.find((s) => s.
     <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
       <div class="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div class="max-w-2xl">
-          <p class="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-emerald-600 dark:text-[#00D084]">
+          <p class="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-blue-600 dark:text-[#60A5FA]">
             03 // Core Stack &amp; Foundations
           </p>
-          <h2 class="mt-1.5 font-display text-2xl sm:text-3xl font-bold tracking-tight text-slate-950 dark:text-[#F4F7F4]">
+          <h2 class="mt-1.5 font-display text-2xl sm:text-3xl font-bold tracking-tight text-slate-950 dark:text-[#F1F5F9]">
             Core Stack &amp; <span class="gradient-text">Foundations</span>
           </h2>
-          <p class="mt-1.5 text-sm text-slate-600 dark:text-[#A4B2A8]">
+          <p class="mt-1.5 text-sm text-slate-600 dark:text-[#94A3B8]">
             A quick look at the technologies I use most. The full breakdown lives on its own page.
           </p>
         </div>
@@ -34,7 +34,7 @@ const previewSkills = PREVIEW_SKILL_NAMES.map((name) => allSkills.find((s) => s.
         <button
           type="button"
           @click="emit('navigate', 'skills-page')"
-          class="btn-fx btn-glow group inline-flex items-center gap-2 self-start sm:self-auto rounded-xl bg-gradient-to-r from-[#00D084] to-[#39E6A1] px-4 py-2.5 text-sm font-semibold text-[#080B09] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
+          class="btn-fx btn-glow group inline-flex items-center gap-2 self-start sm:self-auto rounded-xl bg-gradient-to-r from-blue-500 to-violet-500 px-4 py-2.5 text-sm font-semibold text-white cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
         >
           <span>View All Skills</span>
           <ArrowRight class="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />

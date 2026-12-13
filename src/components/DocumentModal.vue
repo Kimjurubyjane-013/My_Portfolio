@@ -43,7 +43,7 @@ useModalFocus(
       >
         <div
           ref="modalRef"
-          class="relative w-full max-w-4xl max-h-[92vh] overflow-y-auto rounded-3xl glass-card p-5 sm:p-6 shadow-2xl border border-emerald-500/25"
+          class="relative w-full max-w-4xl max-h-[92vh] overflow-y-auto rounded-3xl glass-card p-5 sm:p-6 shadow-2xl border border-blue-500/25"
         >
           <!-- Modal Header -->
           <div class="flex items-start justify-between gap-4 mb-4">
@@ -53,8 +53,8 @@ useModalFocus(
                   class="inline-flex items-center gap-1 rounded-md border px-2.5 py-0.5 font-mono text-[11px] font-medium"
                   :class="
                     document.documentType === 'Scorecard / Graded Report'
-                      ? 'bg-emerald-500/15 border-emerald-500/30 text-emerald-600 dark:text-emerald-300'
-                      : 'bg-emerald-500/15 border-emerald-500/30 text-emerald-600 dark:text-emerald-300'
+                      ? 'bg-blue-500/15 border-blue-500/30 text-blue-600 dark:text-blue-300'
+                      : 'bg-blue-500/15 border-blue-500/30 text-blue-600 dark:text-blue-300'
                   "
                 >
                   <FileCheck2 v-if="document.documentType === 'Scorecard / Graded Report'" class="h-3 w-3" />
@@ -70,7 +70,7 @@ useModalFocus(
                 {{ document.title }}
               </h3>
               <p class="flex items-center gap-1.5 text-xs sm:text-sm text-slate-500 dark:text-slate-400">
-                <Building2 class="h-4 w-4 text-emerald-500" />
+                <Building2 class="h-4 w-4 text-blue-500" />
                 <span>{{ document.organization }}</span>
               </p>
             </div>
@@ -78,7 +78,7 @@ useModalFocus(
               ref="closeButtonRef"
               type="button"
               @click="emit('close')"
-              class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-slate-200 dark:border-white/15 bg-white/70 dark:bg-white/5 text-slate-700 dark:text-slate-200 hover:border-emerald-400 hover:text-emerald-500 transition-colors cursor-pointer"
+              class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-slate-200 dark:border-white/15 bg-white/70 dark:bg-white/5 text-slate-700 dark:text-slate-200 hover:border-blue-400 hover:text-blue-500 transition-colors cursor-pointer"
               aria-label="Close document preview"
             >
               <X class="h-5 w-5" />

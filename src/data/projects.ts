@@ -15,6 +15,10 @@ export type ProjectVisualId =
   | 'ai-python'
   | 'flight-nav'
   | 'task-board'
+  | 'studenthub'
+  | 'astrocare'
+  | 'cafe-app'
+  | 'disaster-link'
 
 export interface ProjectItem {
   id: string
@@ -283,7 +287,7 @@ export const COLLABORATIVE_PROJECTS: ProjectItem[] = [
     repoOwner: 'cigarePhyoPyaePyaeKhaing',
     contributionNote: 'Collaborative Project · Verified Contributor',
     categories: ['web-apps', 'fullstack'],
-    thumbnailUrl: '/assets/projects/collaborative.svg',
+    visual: 'studenthub',
   },
   {
     id: 'collab-astrocareai',
@@ -303,7 +307,7 @@ export const COLLABORATIVE_PROJECTS: ProjectItem[] = [
     repoOwner: 'Harry-Pyae',
     contributionNote: 'Collaborative Project · Verified Contributor',
     categories: ['ai-data', 'web-apps'],
-    thumbnailUrl: '/assets/projects/collaborative.svg',
+    visual: 'astrocare',
   },
   {
     id: 'collab-cafe-app',
@@ -323,7 +327,7 @@ export const COLLABORATIVE_PROJECTS: ProjectItem[] = [
     repoOwner: 'DevHuang1',
     contributionNote: 'Collaborative Project · Verified Contributor',
     categories: ['web-apps'],
-    thumbnailUrl: '/assets/projects/collaborative.svg',
+    visual: 'cafe-app',
   },
   {
     id: 'collab-disasterlink-sea',
@@ -343,7 +347,7 @@ export const COLLABORATIVE_PROJECTS: ProjectItem[] = [
     repoOwner: 'DevGuild-mm',
     contributionNote: 'Collaborative Project · Verified Contributor',
     categories: ['web-apps', 'fullstack'],
-    thumbnailUrl: '/assets/projects/collaborative.svg',
+    visual: 'disaster-link',
   },
 ]
 

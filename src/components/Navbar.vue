@@ -32,7 +32,7 @@ function handleNav(id: string) {
     class="fixed top-0 inset-x-0 z-40 transition-all duration-300"
     :class="
       isScrolled || currentView !== 'home'
-        ? 'py-2.5 bg-white/85 dark:bg-[#080B09]/90 backdrop-blur-xl border-b border-slate-200/70 dark:border-white/10 shadow-md shadow-slate-900/5 dark:shadow-black/40'
+        ? 'py-2.5 bg-white/85 dark:bg-[#080B12]/90 backdrop-blur-xl border-b border-slate-200/70 dark:border-white/10 shadow-md shadow-slate-900/5 dark:shadow-black/40'
         : 'py-3 bg-transparent'
     "
   >
@@ -44,22 +44,22 @@ function handleNav(id: string) {
       <a
         href="#home"
         @click.prevent="handleNav('home')"
-        class="group flex items-center gap-2.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 rounded-xl shrink-0"
+        class="group flex items-center gap-2.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 rounded-xl shrink-0"
       >
         <div
-          class="relative flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-[#00D084] via-emerald-500 to-teal-500 p-[1.5px] transition-transform duration-300 group-hover:scale-105"
+          class="relative flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-blue-500 to-violet-500 p-[1.5px] transition-transform duration-300 group-hover:scale-105"
         >
           <div
-            class="flex h-full w-full items-center justify-center rounded-[10px] bg-white dark:bg-[#080B09] font-display text-sm font-bold tracking-tight"
+            class="flex h-full w-full items-center justify-center rounded-[10px] bg-white dark:bg-[#080B12] font-display text-sm font-bold tracking-tight"
           >
             <span class="gradient-text">{{ PROFILE.initials }}</span>
           </div>
         </div>
         <div class="hidden xl:block">
-          <p class="font-display text-sm font-semibold tracking-tight text-slate-900 dark:text-[#F4F7F4]">
+          <p class="font-display text-sm font-semibold tracking-tight text-slate-900 dark:text-[#F1F5F9]">
             {{ PROFILE.name }}
           </p>
-          <p class="text-[11px] font-medium text-slate-500 dark:text-[#A4B2A8]">
+          <p class="text-[11px] font-medium text-slate-500 dark:text-[#94A3B8]">
             {{ PROFILE.roleLabel }} · {{ PROFILE.universityShort }}
           </p>
         </div>
@@ -74,11 +74,11 @@ function handleNav(id: string) {
           :data-nav-id="item.id"
           :aria-current="activeNavId === item.id ? 'page' : undefined"
           @click.prevent="handleNav(item.id)"
-          class="relative rounded-full px-2.5 py-1.5 text-[12.5px] font-medium transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 whitespace-nowrap"
+          class="relative rounded-full px-2.5 py-1.5 text-[12.5px] font-medium transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 whitespace-nowrap"
           :class="
             activeNavId === item.id
-              ? 'text-[#080B09] font-semibold bg-gradient-to-r from-[#00D084] to-[#39E6A1] shadow-sm'
-              : 'text-slate-600 hover:text-slate-950 dark:text-[#A4B2A8] dark:hover:text-[#F4F7F4] hover:bg-slate-200/60 dark:hover:bg-white/5'
+              ? 'text-white font-semibold bg-gradient-to-r from-blue-500 to-violet-500 shadow-sm'
+              : 'text-slate-600 hover:text-slate-950 dark:text-[#94A3B8] dark:hover:text-[#F1F5F9] hover:bg-slate-200/60 dark:hover:bg-white/5'
           "
         >
           {{ item.label }}
@@ -92,7 +92,7 @@ function handleNav(id: string) {
           @click="emit('toggle-theme')"
           :aria-label="isDark ? 'Switch to light mode' : 'Switch to dark mode'"
           :title="isDark ? 'Switch to light mode' : 'Switch to dark mode'"
-          class="flex h-9 w-9 items-center justify-center rounded-xl glass-card text-slate-700 dark:text-slate-200 hover:border-emerald-400/50 hover:text-emerald-500 dark:hover:text-emerald-300 transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
+          class="flex h-9 w-9 items-center justify-center rounded-xl glass-card text-slate-700 dark:text-slate-200 hover:border-blue-400/50 hover:text-blue-500 dark:hover:text-blue-300 transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
         >
           <Sun v-if="isDark" class="h-4 w-4" />
           <Moon v-else class="h-4 w-4" />
@@ -101,7 +101,7 @@ function handleNav(id: string) {
         <a
           :href="cvDownloadUrl"
           download="Jue_Hnin_Pwint_Tun_CV.pdf"
-          class="btn-fx btn-glow group hidden sm:inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-[#00D084] to-[#39E6A1] px-3.5 py-2 text-xs sm:text-sm font-semibold text-[#080B09] shadow-sm cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 whitespace-nowrap"
+          class="btn-fx btn-glow group hidden sm:inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-blue-500 to-violet-500 px-3.5 py-2 text-xs sm:text-sm font-semibold text-white shadow-sm cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 whitespace-nowrap"
         >
           <Download class="h-4 w-4 transition-transform duration-200 group-hover:translate-y-0.5" />
           <span>Download CV</span>
@@ -110,7 +110,7 @@ function handleNav(id: string) {
         <button
           type="button"
           @click="mobileOpen = !mobileOpen"
-          class="flex lg:hidden h-9 w-9 items-center justify-center rounded-xl glass-card text-slate-700 dark:text-slate-200 hover:border-emerald-400/50 transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
+          class="flex lg:hidden h-9 w-9 items-center justify-center rounded-xl glass-card text-slate-700 dark:text-slate-200 hover:border-blue-400/50 transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
           :aria-expanded="mobileOpen"
           aria-label="Toggle navigation menu"
         >
@@ -144,8 +144,8 @@ function handleNav(id: string) {
             class="rounded-xl px-4 py-2.5 text-sm font-medium transition-colors"
             :class="
               activeNavId === item.id
-                ? 'bg-emerald-500/15 text-emerald-700 dark:text-[#39E6A1] border border-emerald-500/35'
-                : 'text-slate-700 dark:text-[#A4B2A8] hover:bg-slate-200/60 dark:hover:bg-white/5'
+                ? 'bg-blue-500/15 text-blue-700 dark:text-[#A78BFA] border border-blue-500/35'
+                : 'text-slate-700 dark:text-[#94A3B8] hover:bg-slate-200/60 dark:hover:bg-white/5'
             "
           >
             {{ item.label }}
@@ -156,7 +156,7 @@ function handleNav(id: string) {
             :href="cvDownloadUrl"
             download="Jue_Hnin_Pwint_Tun_CV.pdf"
             @click="mobileOpen = false"
-            class="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#00D084] to-[#39E6A1] px-4 py-2.5 text-sm font-semibold text-[#080B09]"
+            class="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-blue-500 to-violet-500 px-4 py-2.5 text-sm font-semibold text-white"
           >
             <Download class="h-4 w-4" />
             <span>Download CV</span>

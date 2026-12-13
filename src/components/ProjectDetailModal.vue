@@ -29,11 +29,11 @@ const statusBadgeClass = computed(() => {
   const status: ProjectStatus | undefined = props.project?.status
   switch (status) {
     case 'Completed':
-      return 'border-emerald-500/35 bg-emerald-500/15 text-emerald-700 dark:text-emerald-300'
+      return 'border-blue-500/35 bg-blue-500/15 text-blue-700 dark:text-blue-300'
     case 'In Progress':
       return 'border-amber-500/35 bg-amber-500/15 text-amber-700 dark:text-amber-300'
     default:
-      return 'border-teal-500/35 bg-teal-500/15 text-teal-700 dark:text-teal-300'
+      return 'border-violet-500/35 bg-violet-500/15 text-violet-700 dark:text-violet-300'
   }
 })
 </script>
@@ -58,7 +58,7 @@ const statusBadgeClass = computed(() => {
       >
         <div
           ref="modalRef"
-          class="relative w-full max-w-2xl max-h-[92vh] overflow-y-auto rounded-3xl glass-card p-5 sm:p-6 shadow-2xl border border-emerald-500/25"
+          class="relative w-full max-w-2xl max-h-[92vh] overflow-y-auto rounded-3xl glass-card p-5 sm:p-6 shadow-2xl border border-blue-500/25"
         >
           <!-- Header -->
           <div class="flex items-start justify-between gap-4 mb-4">
@@ -76,7 +76,7 @@ const statusBadgeClass = computed(() => {
                   v-if="repoMeta?.language"
                   class="inline-flex items-center gap-1 rounded-full border border-slate-200/80 dark:border-white/10 bg-slate-100/80 dark:bg-white/5 px-2.5 py-0.5 font-mono text-[11px] text-slate-700 dark:text-slate-300"
                 >
-                  <Code2 class="h-3 w-3 text-emerald-500" />
+                  <Code2 class="h-3 w-3 text-blue-500" />
                   {{ repoMeta.language }}
                 </span>
 
@@ -92,17 +92,17 @@ const statusBadgeClass = computed(() => {
                   v-if="repoMeta?.updatedAt"
                   class="inline-flex items-center gap-1 font-mono text-[11px] text-slate-500 dark:text-slate-400"
                 >
-                  <Clock class="h-3 w-3 text-teal-400" />
+                  <Clock class="h-3 w-3 text-violet-400" />
                   Updated {{ formatUpdatedDate(repoMeta.updatedAt) }}
                 </span>
               </div>
 
-              <h3 class="font-display text-xl sm:text-2xl font-bold text-slate-950 dark:text-[#F4F7F4] break-words">
+              <h3 class="font-display text-xl sm:text-2xl font-bold text-slate-950 dark:text-[#F1F5F9] break-words">
                 {{ project.title }}
               </h3>
               <p
                 v-if="project.ownership === 'collaborative'"
-                class="font-mono text-xs text-emerald-700 dark:text-[#39E6A1]"
+                class="font-mono text-xs text-blue-700 dark:text-[#A78BFA]"
               >
                 {{ project.contributionNote || 'Collaborative Project' }} · Owner: {{ project.repoOwner }}
               </p>
@@ -112,7 +112,7 @@ const statusBadgeClass = computed(() => {
               ref="closeButtonRef"
               type="button"
               @click="emit('close')"
-              class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-slate-200 dark:border-white/15 bg-white/70 dark:bg-white/5 text-slate-700 dark:text-[#F4F7F4] hover:border-emerald-400 hover:text-emerald-500 transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
+              class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-slate-200 dark:border-white/15 bg-white/70 dark:bg-white/5 text-slate-700 dark:text-[#F1F5F9] hover:border-blue-400 hover:text-blue-500 transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
               aria-label="Close project details"
             >
               <X class="h-5 w-5" />
@@ -133,16 +133,16 @@ const statusBadgeClass = computed(() => {
 
           <!-- Verified Main Features -->
           <div class="mt-4">
-            <h4 class="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-emerald-600 dark:text-[#00D084]">
+            <h4 class="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-blue-600 dark:text-[#60A5FA]">
               Key Highlights
             </h4>
             <ul class="mt-2 space-y-1.5">
               <li
                 v-for="item in project.highlights"
                 :key="item"
-                class="flex items-start gap-2 text-xs sm:text-sm text-slate-600 dark:text-[#A4B2A8]"
+                class="flex items-start gap-2 text-xs sm:text-sm text-slate-600 dark:text-[#94A3B8]"
               >
-                <CheckCircle2 class="h-4 w-4 shrink-0 text-emerald-500 dark:text-[#00D084] mt-0.5" />
+                <CheckCircle2 class="h-4 w-4 shrink-0 text-blue-500 dark:text-[#60A5FA] mt-0.5" />
                 <span>{{ item }}</span>
               </li>
             </ul>
@@ -150,14 +150,14 @@ const statusBadgeClass = computed(() => {
 
           <!-- Technology Stack -->
           <div class="mt-4">
-            <h4 class="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-emerald-600 dark:text-[#00D084]">
+            <h4 class="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-blue-600 dark:text-[#60A5FA]">
               Technology Stack
             </h4>
             <div class="mt-2 flex flex-wrap gap-1.5">
               <span
                 v-for="tech in project.technologies"
                 :key="tech"
-                class="rounded-lg border border-slate-200/80 dark:border-white/10 bg-slate-100/80 dark:bg-white/[0.04] px-2.5 py-1 font-mono text-xs font-medium text-slate-700 dark:text-[#F4F7F4]"
+                class="rounded-lg border border-slate-200/80 dark:border-white/10 bg-slate-100/80 dark:bg-white/[0.04] px-2.5 py-1 font-mono text-xs font-medium text-slate-700 dark:text-[#F1F5F9]"
               >
                 {{ tech }}
               </span>
@@ -170,7 +170,7 @@ const statusBadgeClass = computed(() => {
               :href="repoMeta?.htmlUrl || project.repoUrl"
               target="_blank"
               rel="noopener noreferrer"
-              class="btn-fx inline-flex items-center gap-2 rounded-xl border border-slate-300/80 dark:border-white/15 bg-white/70 dark:bg-white/[0.04] px-4 py-2 text-xs sm:text-sm font-semibold text-slate-800 dark:text-[#F4F7F4] hover:border-emerald-400/60 hover:text-emerald-600 dark:hover:text-[#39E6A1] focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
+              class="btn-fx inline-flex items-center gap-2 rounded-xl border border-slate-300/80 dark:border-white/15 bg-white/70 dark:bg-white/[0.04] px-4 py-2 text-xs sm:text-sm font-semibold text-slate-800 dark:text-[#F1F5F9] hover:border-blue-400/60 hover:text-blue-600 dark:hover:text-[#A78BFA] focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
             >
               <Github class="h-4 w-4" />
               <span>View on GitHub</span>
@@ -181,7 +181,7 @@ const statusBadgeClass = computed(() => {
               :href="project.liveUrl"
               target="_blank"
               rel="noopener noreferrer"
-              class="btn-fx btn-glow inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#00D084] to-[#39E6A1] px-4 py-2 text-xs sm:text-sm font-semibold text-[#080B09] focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
+              class="btn-fx btn-glow inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-blue-500 to-violet-500 px-4 py-2 text-xs sm:text-sm font-semibold text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
             >
               <ExternalLink class="h-4 w-4" />
               <span>Live Demo</span>
