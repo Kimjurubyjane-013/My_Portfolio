@@ -3,11 +3,10 @@ import {
   ALL_PROJECTS,
   COLLABORATIVE_PROJECTS,
   FEATURED_PROJECTS,
-  MORE_PROJECTS,
   type ProjectItem,
 } from '../data/projects'
 
-export type ProjectTab = 'featured' | 'more' | 'collaborative'
+export type ProjectTab = 'featured' | 'all' | 'collaborative'
 
 export type ProjectFilterId =
   | 'all'
@@ -93,8 +92,8 @@ export function useProjectCatalog() {
       ? ALL_PROJECTS
       : activeTab.value === 'featured'
         ? FEATURED_PROJECTS
-        : activeTab.value === 'more'
-          ? MORE_PROJECTS
+        : activeTab.value === 'all'
+          ? ALL_PROJECTS
           : COLLABORATIVE_PROJECTS
 
     return pool.filter(

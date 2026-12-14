@@ -30,8 +30,8 @@ export interface ProfileConfig {
  * Authoritative personal profile configuration sourced from official CV.
  */
 export const PROFILE: ProfileConfig = {
-  name: 'Jue Hnin Pwint Tun',
-  initials: 'JH',
+  name: 'Jue Hnin Pwint Htun',
+  initials: 'JHPH',
   roleLabel: 'Software Engineering Student',
   careerDirection: 'Aspiring Software Systems Engineer',
   university: 'University of Information Technology (UIT)',

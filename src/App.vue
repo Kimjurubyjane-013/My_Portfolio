@@ -3,6 +3,7 @@ import { computed, nextTick, onMounted, onUnmounted, ref } from 'vue'
 import { useTheme } from './composables/useTheme'
 import { isHomeSectionId, useScrollSpy, type AppView } from './composables/useScrollSpy'
 import BackgroundMesh from './components/BackgroundMesh.vue'
+import SplashScreen from './components/SplashScreen.vue'
 import Navbar from './components/Navbar.vue'
 import HeroSection from './components/HeroSection.vue'
 import AboutSection from './components/AboutSection.vue'
@@ -121,6 +122,7 @@ onUnmounted(() => {
       Skip to main content
     </a>
 
+    <SplashScreen />
     <BackgroundMesh />
 
     <Navbar

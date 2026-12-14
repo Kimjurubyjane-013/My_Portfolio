@@ -1,21 +1,27 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
   <defs>
-    <linearGradient id="graphiteMark" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#60A5FA" />
+    <linearGradient id="jhphGrad" x1="6" y1="6" x2="58" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#C4A1FF" />
+      <stop offset="55%" stop-color="#E0B7FF" />
       <stop offset="100%" stop-color="#A78BFA" />
     </linearGradient>
+    <linearGradient id="jhphBg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#211833" />
+      <stop offset="100%" stop-color="#171126" />
+    </linearGradient>
   </defs>
-  <rect width="64" height="64" rx="16" fill="#080B12" />
-  <rect x="2.5" y="2.5" width="59" height="59" rx="13.5" stroke="url(#graphiteMark)" stroke-width="2.5" />
+  <rect width="64" height="64" rx="18" fill="url(#jhphBg)" />
+  <rect x="2.5" y="2.5" width="59" height="59" rx="15.5" stroke="url(#jhphGrad)" stroke-width="2.2" />
+  <path d="M50 11L51.3 14.2L54.5 15.5L51.3 16.8L50 20L48.7 16.8L45.5 15.5L48.7 14.2L50 11Z" fill="#F0D9FF" opacity="0.9" />
   <text
     x="50%"
     y="54%"
     dominant-baseline="middle"
     text-anchor="middle"
-    fill="url(#graphiteMark)"
-    font-family="system-ui, -apple-system, sans-serif"
+    fill="url(#jhphGrad)"
+    font-family="'Space Grotesk', system-ui, -apple-system, sans-serif"
     font-weight="800"
-    font-size="24"
-    letter-spacing="-1"
-  >JH</text>
+    font-size="16"
+    letter-spacing="0.6"
+  >JHPH</text>
 </svg>

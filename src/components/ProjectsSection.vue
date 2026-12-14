@@ -2,9 +2,9 @@
 import { onMounted, ref } from 'vue'
 import { ArrowUpRight, ExternalLink, Github, RotateCcw, Search, Star, X } from 'lucide-vue-next'
 import {
+  ALL_PROJECTS,
   COLLABORATIVE_PROJECTS,
   FEATURED_PROJECTS,
-  MORE_PROJECTS,
   type ProjectItem,
   type ProjectStatus,
 } from '../data/projects'
@@ -43,24 +43,24 @@ function closeDetails() {
 function getStatusBadgeClass(status: ProjectStatus): string {
   switch (status) {
     case 'Completed':
-      return 'border-blue-400/35 bg-blue-500/15 text-blue-700 dark:text-[#60A5FA]'
+      return 'border-[#A78BFA]/40 bg-[#A78BFA]/15 text-[#6D28D9] dark:text-[#C4A1FF]'
     case 'In Progress':
       return 'border-amber-500/35 bg-amber-500/15 text-amber-700 dark:text-amber-300'
     case 'Learning':
-      return 'border-violet-400/35 bg-violet-500/15 text-violet-700 dark:text-[#A78BFA]'
+      return 'border-[#C084FC]/40 bg-[#C084FC]/15 text-[#7E22CE] dark:text-[#E0B7FF]'
   }
 }
 
 function getCardAccentBarClass(accent: ProjectItem['accent']): string {
   switch (accent) {
     case 'blue':
-      return 'from-[#60A5FA] to-blue-600'
+      return 'from-[#A78BFA] to-[#8B5CF6]'
     case 'violet':
-      return 'from-[#A78BFA] to-violet-600'
+      return 'from-[#C4A1FF] to-[#A78BFA]'
     case 'indigo':
-      return 'from-indigo-400 to-[#60A5FA]'
+      return 'from-[#C084FC] to-[#8B5CF6]'
     case 'sky':
-      return 'from-sky-400 to-[#A78BFA]'
+      return 'from-[#E0B7FF] to-[#A78BFA]'
   }
 }
 </script>
@@ -71,13 +71,13 @@ function getCardAccentBarClass(accent: ProjectItem['accent']): string {
       <!-- Header + Gallery Tabs -->
       <div class="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div class="max-w-xl">
-          <p class="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-blue-600 dark:text-[#60A5FA]">
-            04 // Interactive Project Deck
+          <p class="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-[#7C3AED] dark:text-[#C4A1FF]">
+            04 // Project Repository Gallery
           </p>
-          <h2 class="mt-1.5 font-display text-2xl sm:text-3xl font-bold tracking-tight text-slate-950 dark:text-[#F1F5F9]">
+          <h2 class="mt-1.5 font-display text-2xl sm:text-3xl font-bold tracking-tight text-[#302342] dark:text-[#FAF7FF]">
             Selected Work &amp; <span class="gradient-text">Repositories</span>
           </h2>
-          <p class="mt-1.5 text-sm text-slate-600 dark:text-[#94A3B8]">
+          <p class="mt-1.5 text-sm text-[#786A8C] dark:text-[#C6B9D8]">
             Select any project card to inspect its purpose, features, and grouped technology stack.
           </p>
         </div>
@@ -87,38 +87,38 @@ function getCardAccentBarClass(accent: ProjectItem['accent']): string {
             <button
               type="button"
               @click="activeTab = 'featured'; resetFilters()"
-              class="rounded-lg px-3 py-1.5 text-xs font-semibold transition-all cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
+              class="rounded-lg px-3 py-1.5 text-xs font-semibold transition-all cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#A78BFA]"
               :class="
                 !isFilteringAll && activeTab === 'featured'
-                  ? 'bg-gradient-to-r from-blue-500 to-violet-500 text-white shadow-sm'
-                  : 'text-slate-600 dark:text-[#94A3B8] hover:bg-slate-200/60 dark:hover:bg-white/5'
+                  ? 'bg-gradient-to-r from-[#A78BFA] to-[#C084FC] dark:from-[#C4A1FF] dark:to-[#E0B7FF] text-white dark:text-[#171126] shadow-sm'
+                  : 'text-[#786A8C] dark:text-[#C6B9D8] hover:bg-purple-100/70 dark:hover:bg-white/5'
               "
             >
               Featured ({{ FEATURED_PROJECTS.length }})
             </button>
             <button
               type="button"
-              @click="activeTab = 'more'; resetFilters()"
-              class="rounded-lg px-3 py-1.5 text-xs font-semibold transition-all cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
+              @click="activeTab = 'all'; resetFilters()"
+              class="rounded-lg px-3 py-1.5 text-xs font-semibold transition-all cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#A78BFA]"
               :class="
-                !isFilteringAll && activeTab === 'more'
-                  ? 'bg-gradient-to-r from-blue-500 to-violet-500 text-white shadow-sm'
-                  : 'text-slate-600 dark:text-[#94A3B8] hover:bg-slate-200/60 dark:hover:bg-white/5'
+                !isFilteringAll && activeTab === 'all'
+                  ? 'bg-gradient-to-r from-[#A78BFA] to-[#C084FC] dark:from-[#C4A1FF] dark:to-[#E0B7FF] text-white dark:text-[#171126] shadow-sm'
+                  : 'text-[#786A8C] dark:text-[#C6B9D8] hover:bg-purple-100/70 dark:hover:bg-white/5'
               "
             >
-              More ({{ MORE_PROJECTS.length }})
+              All Projects ({{ ALL_PROJECTS.length }})
             </button>
             <button
               type="button"
               @click="activeTab = 'collaborative'; resetFilters()"
-              class="rounded-lg px-3 py-1.5 text-xs font-semibold transition-all cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
+              class="rounded-lg px-3 py-1.5 text-xs font-semibold transition-all cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#A78BFA]"
               :class="
                 !isFilteringAll && activeTab === 'collaborative'
-                  ? 'bg-gradient-to-r from-blue-500 to-violet-500 text-white shadow-sm'
-                  : 'text-slate-600 dark:text-[#94A3B8] hover:bg-slate-200/60 dark:hover:bg-white/5'
+                  ? 'bg-gradient-to-r from-[#A78BFA] to-[#C084FC] dark:from-[#C4A1FF] dark:to-[#E0B7FF] text-white dark:text-[#171126] shadow-sm'
+                  : 'text-[#786A8C] dark:text-[#C6B9D8] hover:bg-purple-100/70 dark:hover:bg-white/5'
               "
             >
-              Collab ({{ COLLABORATIVE_PROJECTS.length }})
+              Collaborative ({{ COLLABORATIVE_PROJECTS.length }})
             </button>
           </div>
 
@@ -208,8 +208,8 @@ function getCardAccentBarClass(accent: ProjectItem['accent']): string {
           class="rounded-lg px-2.5 py-1 text-[11.5px] font-medium transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
           :class="
             selectedFilter === filter.id
-              ? 'bg-blue-500/15 text-blue-700 dark:text-[#60A5FA] border border-blue-400/45 shadow-sm'
-              : 'glass-card text-slate-600 dark:text-[#94A3B8] hover:text-slate-950 dark:hover:text-[#F1F5F9] hover:border-blue-400/35'
+              ? 'bg-[#A78BFA]/20 text-[#6D28D9] dark:text-[#E0B7FF] border border-[#A78BFA]/50 shadow-sm'
+              : 'glass-card text-[#786A8C] dark:text-[#C6B9D8] hover:text-[#302342] dark:hover:text-[#FAF7FF] hover:border-[#A78BFA]/45'
           "
         >
           {{ filter.label }}
@@ -248,10 +248,10 @@ function getCardAccentBarClass(accent: ProjectItem['accent']): string {
           @click="openDetails(project)"
           @keydown.enter.prevent="openDetails(project)"
           @keydown.space.prevent="openDetails(project)"
-          class="group relative glass-card rounded-2xl p-2 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1.5 hover:border-blue-400/50 hover:shadow-[0_20px_44px_-16px_rgba(96,165,250,0.22)] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
+          class="group relative glass-card rounded-2xl p-2 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1.5 hover:border-[#A78BFA]/60 hover:shadow-[0_20px_44px_-16px_rgba(167,139,250,0.28)] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#A78BFA]"
         >
-          <!-- Layered Inner Card Frame (UNO-inspired hierarchy without copying UNO branding) -->
-          <div class="relative flex flex-1 flex-col justify-between rounded-xl border border-slate-200/70 dark:border-slate-700/50 bg-white/50 dark:bg-[#0D1220]/70 p-3 sm:p-3.5 overflow-hidden">
+          <!-- Layered Inner Card Frame -->
+          <div class="relative flex flex-1 flex-col justify-between rounded-xl border border-purple-200/70 dark:border-[#C4A1FF]/20 bg-[#F8F2FF]/65 dark:bg-[#211833]/85 p-3 sm:p-3.5 overflow-hidden">
             <!-- Top Accent Stripe -->
             <div
               class="absolute inset-x-0 top-0 h-1 bg-gradient-to-r"
@@ -330,7 +330,7 @@ function getCardAccentBarClass(accent: ProjectItem['accent']): string {
 
             <!-- Card Footer: Explore Cue + Direct External Links -->
             <div class="mt-3 pt-2.5 border-t border-slate-200/70 dark:border-slate-700/50 flex items-center justify-between gap-2">
-              <span class="inline-flex items-center gap-1 text-xs font-semibold text-blue-600 dark:text-[#60A5FA] group-hover:translate-x-0.5 transition-transform">
+              <span class="inline-flex items-center gap-1 text-xs font-semibold text-[#7C3AED] dark:text-[#C4A1FF] group-hover:translate-x-0.5 transition-transform">
                 <span>Explore Project</span>
                 <ArrowUpRight class="h-3.5 w-3.5" />
               </span>
@@ -341,7 +341,7 @@ function getCardAccentBarClass(accent: ProjectItem['accent']): string {
                   target="_blank"
                   rel="noopener noreferrer"
                   :aria-label="`${project.title} GitHub repository`"
-                  class="inline-flex h-7 items-center gap-1 rounded-lg border border-slate-300/80 dark:border-slate-700/70 bg-white/70 dark:bg-[#182238]/80 px-2 text-[11px] font-semibold text-slate-800 dark:text-[#F1F5F9] hover:border-blue-400/60 hover:text-blue-600 dark:hover:text-[#60A5FA] focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
+                  class="inline-flex h-7 items-center gap-1 rounded-lg border border-purple-200/80 dark:border-[#C4A1FF]/25 bg-white/80 dark:bg-[#34264F]/80 px-2 text-[11px] font-semibold text-[#302342] dark:text-[#FAF7FF] hover:border-[#A78BFA] hover:text-[#7C3AED] dark:hover:text-[#E0B7FF] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#A78BFA]"
                 >
                   <Github class="h-3 w-3" />
                   <span>Code</span>
@@ -353,7 +353,7 @@ function getCardAccentBarClass(accent: ProjectItem['accent']): string {
                   target="_blank"
                   rel="noopener noreferrer"
                   :aria-label="`${project.title} live demo`"
-                  class="inline-flex h-7 items-center gap-1 rounded-lg bg-gradient-to-r from-blue-500 to-violet-500 px-2 text-[11px] font-semibold text-white hover:brightness-110 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
+                  class="inline-flex h-7 items-center gap-1 rounded-lg bg-gradient-to-r from-[#A78BFA] to-[#C084FC] dark:from-[#C4A1FF] dark:to-[#E0B7FF] px-2 text-[11px] font-semibold text-white dark:text-[#171126] hover:brightness-105 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#A78BFA]"
                 >
                   <ExternalLink class="h-3 w-3" />
                   <span>Demo</span>

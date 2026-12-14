@@ -53,47 +53,47 @@ const PARTICLES: ParticleSpec[] = [
 
 <template>
   <div class="pointer-events-none fixed inset-0 -z-10 overflow-hidden" aria-hidden="true">
-    <!-- Light mode: pale cool-blue & soft lavender cosmic sky -->
-    <!-- Dark mode: deep midnight graphite & navy space canvas -->
+    <!-- Light mode: airy lavender cosmic sky (#FBF8FF -> #F4ECFF -> #F8F2FF) -->
+    <!-- Dark mode: soft plum & violet space canvas (#171126 -> #211833 -> #171126) -->
     <div
-      class="absolute inset-0 bg-gradient-to-b from-[#f3f6ff] via-[#eef2ff] to-[#f5f3ff] dark:from-[#080B12] dark:via-[#0D1220] dark:to-[#080B12] transition-colors duration-500"
+      class="absolute inset-0 bg-gradient-to-b from-[#FBF8FF] via-[#F4ECFF] to-[#F8F2FF] dark:from-[#171126] dark:via-[#211833] dark:to-[#171126] transition-colors duration-500"
     />
 
-    <!-- Subtle distant nebula / galaxy cloud gradients -->
+    <!-- Subtle distant plum/lavender nebula gradients -->
     <div
-      class="animate-pulse-glow absolute -top-40 -left-24 h-[30rem] w-[30rem] rounded-full bg-blue-300/30 dark:bg-[#60A5FA]/12 blur-[130px]"
+      class="animate-pulse-glow absolute -top-40 -left-24 h-[30rem] w-[30rem] rounded-full bg-[#A78BFA]/20 dark:bg-[#C4A1FF]/14 blur-[130px]"
     />
     <div
-      class="animate-float-slow absolute top-1/4 -right-28 h-[32rem] w-[32rem] rounded-full bg-violet-300/25 dark:bg-[#A78BFA]/10 blur-[140px]"
+      class="animate-float-slow absolute top-1/4 -right-28 h-[32rem] w-[32rem] rounded-full bg-[#C084FC]/18 dark:bg-[#E0B7FF]/12 blur-[140px]"
     />
     <div
-      class="absolute bottom-[-8rem] left-1/3 h-[24rem] w-[28rem] rounded-full bg-indigo-200/25 dark:bg-blue-900/15 blur-[130px]"
+      class="absolute bottom-[-8rem] left-1/3 h-[24rem] w-[28rem] rounded-full bg-purple-200/35 dark:bg-[#34264F]/45 blur-[130px]"
     />
 
     <!-- Subtle orbital coordinate grid -->
     <div
-      class="absolute inset-0 opacity-[0.04] dark:opacity-[0.06]"
+      class="absolute inset-0 opacity-[0.045] dark:opacity-[0.06]"
       style="
         background-image:
-          linear-gradient(to right, rgba(96, 165, 250, 0.3) 1px, transparent 1px),
-          linear-gradient(to bottom, rgba(96, 165, 250, 0.3) 1px, transparent 1px);
+          linear-gradient(to right, rgba(167, 139, 250, 0.35) 1px, transparent 1px),
+          linear-gradient(to bottom, rgba(167, 139, 250, 0.35) 1px, transparent 1px);
         background-size: 64px 64px;
         mask-image: radial-gradient(ellipse 80% 70% at 50% 30%, black 30%, transparent 100%);
         -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 30%, black 30%, transparent 100%);
       "
     />
 
-    <!-- Varied-interval blinking stars (visible in both dark and light cosmic themes) -->
+    <!-- Varied-interval blinking stars -->
     <span
       v-for="star in STARS"
       :key="star.id"
       class="space-star absolute rounded-full"
       :class="
         star.tone === 'blue'
-          ? 'bg-blue-500/65 dark:bg-[#60A5FA]'
+          ? 'bg-[#A78BFA]/70 dark:bg-[#C4A1FF]'
           : star.tone === 'violet'
-            ? 'bg-violet-500/60 dark:bg-[#A78BFA]'
-            : 'bg-indigo-400/55 dark:bg-slate-100'
+            ? 'bg-[#C084FC]/65 dark:bg-[#E0B7FF]'
+            : 'bg-purple-400/55 dark:bg-[#F0D9FF]'
       "
       :style="{
         left: star.left,
@@ -109,7 +109,7 @@ const PARTICLES: ParticleSpec[] = [
     <span
       v-for="p in PARTICLES"
       :key="p.id"
-      class="space-particle absolute rounded-full bg-blue-400/35 dark:bg-[#60A5FA]/30 blur-[0.5px]"
+      class="space-particle absolute rounded-full bg-[#A78BFA]/40 dark:bg-[#E0B7FF]/35 blur-[0.5px]"
       :style="{
         left: p.left,
         top: p.top,
@@ -188,7 +188,7 @@ const PARTICLES: ParticleSpec[] = [
   width: 72px;
   height: 1.5px;
   border-radius: 9999px;
-  background: linear-gradient(90deg, rgba(96, 165, 250, 0.9), transparent);
+  background: linear-gradient(90deg, rgba(196, 161, 255, 0.9), transparent);
   animation: shootingStar 16s linear infinite;
 }
 

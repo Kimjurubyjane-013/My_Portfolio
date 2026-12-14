@@ -2,6 +2,7 @@
 import { ArrowRight, Download, Github, Linkedin, Mail, Sparkles } from 'lucide-vue-next'
 import { PROFILE } from '../data/profile'
 import { useCvDownloadUrl } from '../utils/cvDownload'
+import BrandMonogram from './BrandMonogram.vue'
 import HeroIllustration from './HeroIllustration.vue'
 
 const { cvDownloadUrl } = useCvDownloadUrl()
@@ -20,36 +21,39 @@ const emit = defineEmits<{
       <div class="grid items-center gap-9 lg:grid-cols-12 lg:gap-8">
         <!-- Left Content -->
         <div class="lg:col-span-7 space-y-5">
-          <!-- Status Pill -->
-          <div
-            class="inline-flex items-center gap-2 rounded-full border border-blue-400/30 bg-blue-500/10 px-3.5 py-1.5 text-xs font-medium text-blue-600 dark:text-[#60A5FA] backdrop-blur-md"
-          >
-            <Sparkles class="h-3.5 w-3.5 text-[#60A5FA] shrink-0" />
-            <span>{{ PROFILE.roleLabel }} · {{ PROFILE.universityShort }} · GPA {{ PROFILE.gpa }}</span>
+          <!-- Status Pill + JHPH Brand Mark -->
+          <div class="flex flex-wrap items-center gap-2.5">
+            <BrandMonogram size="sm" />
+            <div
+              class="inline-flex items-center gap-2 rounded-full border border-[#A78BFA]/35 bg-[#A78BFA]/12 px-3.5 py-1.5 text-xs font-medium text-[#6D28D9] dark:text-[#E0B7FF] backdrop-blur-md"
+            >
+              <Sparkles class="h-3.5 w-3.5 text-[#A78BFA] dark:text-[#C4A1FF] shrink-0" />
+              <span>{{ PROFILE.roleLabel }} · {{ PROFILE.universityShort }} · GPA {{ PROFILE.gpa }}</span>
+            </div>
           </div>
 
           <!-- Greeting + Name -->
           <div class="space-y-2">
-            <p class="text-sm sm:text-base font-medium text-slate-600 dark:text-[#94A3B8]">
+            <p class="text-sm sm:text-base font-medium text-[#786A8C] dark:text-[#C6B9D8]">
               Hello, I'm
             </p>
             <h1
-              class="font-display text-4xl sm:text-5xl lg:text-[3.3rem] font-bold tracking-tight text-slate-950 dark:text-[#F1F5F9] leading-[1.08]"
+              class="font-display text-4xl sm:text-5xl lg:text-[3.3rem] font-bold tracking-tight text-[#302342] dark:text-[#FAF7FF] leading-[1.08]"
             >
               <span class="gradient-text">{{ PROFILE.name }}</span>
             </h1>
             <p
-              class="font-display text-base sm:text-lg font-semibold text-slate-800 dark:text-[#F1F5F9]"
+              class="font-display text-base sm:text-lg font-semibold text-[#302342] dark:text-[#FAF7FF]"
             >
               {{ PROFILE.roleLabel }}
-              <span class="mx-1.5 text-blue-500 dark:text-[#60A5FA]">|</span>
-              <span class="text-slate-600 dark:text-[#94A3B8] font-medium">{{ PROFILE.careerDirection }}</span>
+              <span class="mx-1.5 text-[#A78BFA] dark:text-[#C4A1FF]">|</span>
+              <span class="text-[#786A8C] dark:text-[#C6B9D8] font-medium">{{ PROFILE.careerDirection }}</span>
             </p>
           </div>
 
           <!-- Concise Hero Copy -->
           <p
-            class="max-w-xl text-sm sm:text-base leading-relaxed text-slate-600 dark:text-[#94A3B8]"
+            class="max-w-xl text-sm sm:text-base leading-relaxed text-[#786A8C] dark:text-[#C6B9D8]"
           >
             {{ PROFILE.heroSummary }}
           </p>
@@ -59,7 +63,7 @@ const emit = defineEmits<{
             <button
               type="button"
               @click="emit('navigate', 'projects')"
-              class="btn-fx btn-glow group inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-blue-500 to-violet-500 px-5 py-2.5 text-sm font-semibold text-white shadow-md shadow-blue-950/30 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
+              class="btn-fx btn-glow group inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#A78BFA] to-[#C084FC] dark:from-[#C4A1FF] dark:to-[#E0B7FF] px-5 py-2.5 text-sm font-semibold text-white dark:text-[#171126] shadow-md shadow-purple-900/20 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#A78BFA]"
             >
               <span>Explore My Projects</span>
               <ArrowRight class="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
@@ -68,7 +72,7 @@ const emit = defineEmits<{
             <a
               :href="cvDownloadUrl"
               download="Jue_Hnin_Pwint_Tun_CV.pdf"
-              class="btn-fx group inline-flex items-center gap-2 rounded-xl glass-card px-4 py-2.5 text-sm font-semibold text-blue-700 dark:text-[#A78BFA] border-blue-500/30 hover:border-blue-400/70 hover:shadow-[0_10px_26px_-12px_rgba(0,208,132,0.4)] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
+              class="btn-fx group inline-flex items-center gap-2 rounded-xl glass-card px-4 py-2.5 text-sm font-semibold text-[#6D28D9] dark:text-[#E0B7FF] border-[#A78BFA]/35 hover:border-[#C4A1FF]/70 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#A78BFA]"
             >
               <Download class="h-4 w-4 transition-transform duration-200 group-hover:translate-y-0.5" />
               <span>Download CV</span>
@@ -77,7 +81,7 @@ const emit = defineEmits<{
             <button
               type="button"
               @click="emit('navigate', 'contact')"
-              class="btn-fx group inline-flex items-center gap-2 rounded-xl glass-card px-4 py-2.5 text-sm font-semibold text-slate-800 dark:text-[#F1F5F9] hover:border-blue-400/60 hover:text-blue-600 dark:hover:text-[#A78BFA] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
+              class="btn-fx group inline-flex items-center gap-2 rounded-xl glass-card px-4 py-2.5 text-sm font-semibold text-[#302342] dark:text-[#FAF7FF] hover:border-[#A78BFA]/60 hover:text-[#6D28D9] dark:hover:text-[#E0B7FF] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#A78BFA]"
             >
               <span>Contact Me</span>
               <ArrowRight class="h-4 w-4 opacity-70 transition-all duration-200 group-hover:translate-x-1 group-hover:opacity-100" />
