@@ -77,8 +77,8 @@ function matchesSearch(project: ProjectItem, normalizedQuery: string): boolean {
   return false
 }
 
-export function useProjectCatalog() {
-  const activeTab = ref<ProjectTab>('featured')
+export function useProjectCatalog(initialTab: ProjectTab = 'featured') {
+  const activeTab = ref<ProjectTab>(initialTab)
   const searchQuery = ref('')
   const selectedFilter = ref<ProjectFilterId>('all')
 

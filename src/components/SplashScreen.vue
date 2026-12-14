@@ -8,31 +8,40 @@ const fadingOut = ref(false)
 
 let fadeTimer: number | null = null
 let hideTimer: number | null = null
+let failsafeTimer: number | null = null
 
 const SPARKS = [
-  { id: 1, left: '22%', top: '28%', size: '5px', delay: '0s' },
-  { id: 2, left: '76%', top: '24%', size: '4px', delay: '0.2s' },
-  { id: 3, left: '18%', top: '68%', size: '4px', delay: '0.35s' },
-  { id: 4, left: '80%', top: '66%', size: '5px', delay: '0.15s' },
-  { id: 5, left: '50%', top: '18%', size: '3px', delay: '0.25s' },
+  { id: 1, left: '20%', top: '26%', size: '5px', delay: '0s' },
+  { id: 2, left: '78%', top: '22%', size: '4px', delay: '0.2s' },
+  { id: 3, left: '16%', top: '70%', size: '4px', delay: '0.35s' },
+  { id: 4, left: '82%', top: '68%', size: '5px', delay: '0.15s' },
+  { id: 5, left: '50%', top: '16%', size: '3.5px', delay: '0.25s' },
 ]
+
+function dismissSplash(fadeMs: number) {
+  if (fadingOut.value) return
+  fadingOut.value = true
+  hideTimer = window.setTimeout(() => {
+    visible.value = false
+  }, fadeMs)
+}
 
 onMounted(() => {
   const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches
-  const displayDuration = reducedMotion ? 180 : 760
+  const displayDuration = reducedMotion ? 160 : 680
   const fadeDuration = reducedMotion ? 120 : 320
 
-  fadeTimer = window.setTimeout(() => {
-    fadingOut.value = true
-    hideTimer = window.setTimeout(() => {
-      visible.value = false
-    }, fadeDuration)
-  }, displayDuration)
+  fadeTimer = window.setTimeout(() => dismissSplash(fadeDuration), displayDuration)
+  // Hard failsafe so splash can never stay stuck regardless of API/network state.
+  failsafeTimer = window.setTimeout(() => {
+    visible.value = false
+  }, 1400)
 })
 
 onUnmounted(() => {
   if (fadeTimer !== null) window.clearTimeout(fadeTimer)
   if (hideTimer !== null) window.clearTimeout(hideTimer)
+  if (failsafeTimer !== null) window.clearTimeout(failsafeTimer)
 })
 </script>
 
@@ -42,20 +51,20 @@ onUnmounted(() => {
     role="status"
     aria-live="polite"
     aria-label="Loading portfolio"
-    class="fixed inset-0 z-50 flex flex-col items-center justify-center px-6 bg-gradient-to-b from-[#FBF8FF] via-[#F4ECFF] to-[#F8F2FF] dark:from-[#171126] dark:via-[#211833] dark:to-[#171126] transition-opacity duration-300"
+    class="fixed inset-0 z-50 flex flex-col items-center justify-center px-6 bg-gradient-to-b from-[#FAF8FF] via-[#F1ECFF] to-[#F8F5FF] dark:from-[#101827] dark:via-[#172235] dark:to-[#101827] transition-opacity duration-300"
     :class="fadingOut ? 'opacity-0 pointer-events-none' : 'opacity-100'"
   >
-    <!-- Soft purple ambient halo -->
+    <!-- Soft lavender & slate-blue ambient halo -->
     <div
-      class="pointer-events-none absolute h-64 w-64 rounded-full bg-[#A78BFA]/25 dark:bg-[#C4A1FF]/18 blur-[90px]"
+      class="pointer-events-none absolute h-64 w-64 rounded-full bg-[#A78BFA]/22 dark:bg-[#A78BFA]/16 blur-[90px]"
       aria-hidden="true"
     />
 
-    <!-- Subtle floating purple stars/particles -->
+    <!-- Subtle floating particles / tiny stars -->
     <span
       v-for="s in SPARKS"
       :key="s.id"
-      class="splash-spark pointer-events-none absolute rounded-full bg-[#A78BFA] dark:bg-[#E0B7FF]"
+      class="splash-spark pointer-events-none absolute rounded-full bg-[#A78BFA] dark:bg-[#93C5FD]"
       :style="{
         left: s.left,
         top: s.top,
@@ -70,20 +79,20 @@ onUnmounted(() => {
       <BrandMonogram size="lg" />
 
       <div class="space-y-1">
-        <p class="font-display text-lg sm:text-xl font-bold tracking-tight text-[#302342] dark:text-[#FAF7FF]">
+        <p class="font-display text-lg sm:text-xl font-bold tracking-tight text-[#302B40] dark:text-[#F8FAFC]">
           {{ PROFILE.name }}
         </p>
-        <p class="font-mono text-xs text-[#786A8C] dark:text-[#C6B9D8]">
+        <p class="font-mono text-xs text-[#706780] dark:text-[#CBD5E1]">
           Loading software systems portfolio…
         </p>
       </div>
 
       <div
-        class="h-1 w-32 overflow-hidden rounded-full bg-purple-200/70 dark:bg-[#34264F]"
+        class="h-1 w-32 overflow-hidden rounded-full bg-purple-200/70 dark:bg-[#24334D]"
         aria-hidden="true"
       >
         <div
-          class="splash-bar h-full rounded-full bg-gradient-to-r from-[#A78BFA] via-[#C4A1FF] to-[#E0B7FF]"
+          class="splash-bar h-full rounded-full bg-gradient-to-r from-[#A78BFA] via-[#C4B5FD] to-[#93C5FD]"
         />
       </div>
     </div>
@@ -94,7 +103,7 @@ onUnmounted(() => {
 @keyframes splashReveal {
   from {
     opacity: 0;
-    transform: scale(0.94) translateY(8px);
+    transform: scale(0.95) translateY(8px);
   }
   to {
     opacity: 1;
@@ -124,7 +133,7 @@ onUnmounted(() => {
 }
 
 .splash-card {
-  animation: splashReveal 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: splashReveal 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .splash-spark {
@@ -132,7 +141,7 @@ onUnmounted(() => {
 }
 
 .splash-bar {
-  animation: splashBar 0.72s ease-out forwards;
+  animation: splashBar 0.64s ease-out forwards;
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { onMounted, ref } from 'vue'
-import { ArrowUpRight, ExternalLink, Github, RotateCcw, Search, Star, X } from 'lucide-vue-next'
+import { ArrowLeft, ArrowRight, ArrowUpRight, ExternalLink, Github, RotateCcw, Search, Star, X } from 'lucide-vue-next'
 import {
   ALL_PROJECTS,
   COLLABORATIVE_PROJECTS,
@@ -13,6 +13,15 @@ import { formatUpdatedDate, useGitHubRepos } from '../composables/useGitHubRepos
 import ProjectPreview from './ProjectPreview.vue'
 import ProjectDetailModal from './ProjectDetailModal.vue'
 
+const props = defineProps<{
+  pageMode?: boolean
+}>()
+
+const emit = defineEmits<{
+  (e: 'navigate', id: string): void
+  (e: 'back'): void
+}>()
+
 const {
   activeTab,
   searchQuery,
@@ -22,7 +31,7 @@ const {
   totalCatalogCount,
   clearSearch,
   resetFilters,
-} = useProjectCatalog()
+} = useProjectCatalog(props.pageMode ? 'all' : 'featured')
 
 const { syncState, loadRepos, getRepoMeta } = useGitHubRepos()
 
@@ -66,8 +75,21 @@ function getCardAccentBarClass(accent: ProjectItem['accent']): string {
 </script>
 
 <template>
-  <section id="projects" class="py-10 sm:py-14">
+  <section
+    id="projects"
+    :class="props.pageMode ? 'pt-24 pb-16 sm:pt-28 sm:pb-20 min-h-[calc(100vh-5rem)]' : 'py-10 sm:py-14'"
+  >
     <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <div v-if="props.pageMode" class="mb-5">
+        <button
+          type="button"
+          @click="emit('back')"
+          class="btn-fx inline-flex items-center gap-2 rounded-xl glass-card px-3.5 py-2 text-xs sm:text-sm font-semibold text-[#302B40] dark:text-[#F8FAFC] hover:border-[#A78BFA]/60 hover:text-[#7C3AED] dark:hover:text-[#A78BFA] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#A78BFA]"
+        >
+          <ArrowLeft class="h-4 w-4" />
+          <span>Back to Portfolio</span>
+        </button>
+      </div>
       <!-- Header + Gallery Tabs -->
       <div class="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div class="max-w-xl">
@@ -121,6 +143,16 @@ function getCardAccentBarClass(accent: ProjectItem['accent']): string {
               Collaborative ({{ COLLABORATIVE_PROJECTS.length }})
             </button>
           </div>
+
+          <button
+            v-if="!props.pageMode"
+            type="button"
+            @click="emit('navigate', 'projects-page')"
+            class="btn-fx btn-glow inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-[#7C3AED] to-[#A78BFA] dark:from-[#A78BFA] dark:to-[#93C5FD] px-3.5 py-2 text-xs font-semibold text-white dark:text-[#101827] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#A78BFA]"
+          >
+            <span>View All Projects</span>
+            <ArrowRight class="h-3.5 w-3.5" />
+          </button>
 
           <a
             href="https://github.com/kimjurubyjane-013?tab=repositories"

@@ -1,6 +1,6 @@
 import { onMounted, onUnmounted, ref, type Ref } from 'vue'
 
-export type AppView = 'home' | 'skills' | 'certificates' | 'internship'
+export type AppView = 'home' | 'skills' | 'projects' | 'certificates' | 'internship'
 
 export interface NavItem {
   id: string

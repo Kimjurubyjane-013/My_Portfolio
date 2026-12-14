@@ -1,11 +1,16 @@
 <script setup lang="ts">
-import { ArrowLeft, Layers } from 'lucide-vue-next'
+import { ArrowLeft } from 'lucide-vue-next'
 import { SKILL_CATEGORIES } from '../data/skills'
-import { SKILL_ICON_MAP, getSkillAccentClasses } from './skillIcons'
+import SkillLogo from './SkillLogo.vue'
 
 const emit = defineEmits<{
   (e: 'back'): void
 }>()
+
+function getCategoryGridClass(itemCount: number): string {
+  if (itemCount === 4) return 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-4'
+  return 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3'
+}
 </script>
 
 <template>
@@ -15,93 +20,66 @@ const emit = defineEmits<{
         <button
           type="button"
           @click="emit('back')"
-          class="btn-fx inline-flex items-center gap-2 rounded-xl glass-card px-3.5 py-2 text-xs sm:text-sm font-semibold text-slate-700 dark:text-[#F1F5F9] hover:border-blue-400/50 hover:text-blue-600 dark:hover:text-[#A78BFA] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
+          class="btn-fx inline-flex items-center gap-2 rounded-xl glass-card px-3.5 py-2 text-xs sm:text-sm font-semibold text-[#302B40] dark:text-[#F8FAFC] hover:border-[#A78BFA]/60 hover:text-[#7C3AED] dark:hover:text-[#A78BFA] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#A78BFA]"
         >
-          <ArrowLeft class="h-4 w-4 transition-transform duration-200 group-hover:-translate-x-0.5" />
+          <ArrowLeft class="h-4 w-4 transition-transform duration-200" />
           <span>Back to Portfolio</span>
         </button>
 
         <div>
-          <p class="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-blue-600 dark:text-[#60A5FA]">
+          <p class="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-[#7C3AED] dark:text-[#A78BFA]">
             Skills &amp; Foundations
           </p>
-          <h1 class="mt-1 font-display text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-slate-950 dark:text-[#F1F5F9]">
+          <h1 class="mt-1 font-display text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-[#302B40] dark:text-[#F8FAFC]">
             Core Stack &amp; <span class="gradient-text">Foundations</span>
           </h1>
-          <p class="mt-1.5 text-sm text-slate-600 dark:text-[#94A3B8]">
+          <p class="mt-1.5 text-sm text-[#706780] dark:text-[#CBD5E1]">
             Technologies, databases, and engineering foundations I work with across coursework and projects.
           </p>
         </div>
       </div>
 
-      <div class="grid gap-5 lg:grid-cols-2 items-stretch">
+      <!-- Coherent Full-Width Category System (consistent alignment across all 6 categories) -->
+      <div class="space-y-5">
         <div
           v-for="category in SKILL_CATEGORIES"
           :key="category.id"
-          class="glass-card rounded-2xl p-5 flex flex-col"
-          :class="[
-            category.fullWidth
-              ? 'lg:col-span-2 border-blue-500/30 bg-gradient-to-br from-blue-500/[0.05] via-violet-500/[0.03] to-blue-400/[0.04]'
-              : '',
-          ]"
+          class="glass-card rounded-2xl p-5 sm:p-6"
         >
           <div class="mb-4 flex items-start justify-between gap-3">
-            <div class="flex items-start gap-2.5 min-w-0">
-              <div
-                v-if="category.fullWidth"
-                class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-blue-500/15 border border-blue-500/30 text-blue-600 dark:text-[#60A5FA]"
-              >
-                <Layers class="h-4 w-4" />
-              </div>
-              <div class="min-w-0">
-                <h2 class="font-display text-base sm:text-lg font-bold text-slate-900 dark:text-[#F1F5F9]">
-                  {{ category.title }}
-                </h2>
-                <p class="text-xs text-slate-500 dark:text-[#94A3B8]">
-                  {{ category.subtitle }}
-                </p>
-              </div>
+            <div class="min-w-0">
+              <h2 class="font-display text-base sm:text-lg font-bold text-[#302B40] dark:text-[#F8FAFC]">
+                {{ category.title }}
+              </h2>
+              <p class="text-xs text-[#706780] dark:text-[#CBD5E1]">
+                {{ category.subtitle }}
+              </p>
             </div>
             <span
-              class="shrink-0 rounded-full border px-2.5 py-0.5 font-mono text-[10.5px]"
-              :class="
-                category.fullWidth
-                  ? 'border-blue-500/35 bg-blue-500/15 text-blue-700 dark:text-[#A78BFA]'
-                  : 'border-slate-200/80 dark:border-white/10 bg-slate-100/80 dark:bg-white/5 text-slate-600 dark:text-[#94A3B8]'
-              "
+              class="shrink-0 rounded-full border border-purple-200/70 dark:border-slate-700/70 bg-[#F8F5FF] dark:bg-[#24334D] px-2.5 py-0.5 font-mono text-[10.5px] text-[#706780] dark:text-[#CBD5E1]"
             >
               {{ category.items.length }} items
             </span>
           </div>
 
-          <div
-            class="grid gap-3 flex-1 content-start"
-            :class="
-              category.fullWidth
-                ? 'sm:grid-cols-2 lg:grid-cols-3'
-                : 'sm:grid-cols-2'
-            "
-          >
+          <div class="grid gap-3.5 items-stretch" :class="getCategoryGridClass(category.items.length)">
             <div
               v-for="skill in category.items"
               :key="skill.name"
-              class="skill-card group h-full rounded-xl border border-slate-200/80 dark:border-white/10 bg-white/60 dark:bg-[#182238]/60 p-3.5"
+              class="skill-card group h-full rounded-xl border border-purple-200/70 dark:border-slate-700/70 bg-white/80 dark:bg-[#24334D]/75 p-4 flex items-start gap-3"
             >
-              <div class="flex items-center gap-3">
-                <div
-                  class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border transition-all duration-200 group-hover:scale-110"
-                  :class="getSkillAccentClasses(skill.accent)"
-                >
-                  <component :is="SKILL_ICON_MAP[skill.iconName]" class="h-4.5 w-4.5" />
-                </div>
-                <div class="min-w-0">
-                  <h3 class="font-display text-sm font-semibold text-slate-900 dark:text-[#F1F5F9] truncate">
-                    {{ skill.name }}
-                  </h3>
-                  <p class="text-[11px] leading-snug text-slate-500 dark:text-[#94A3B8] line-clamp-2">
-                    {{ skill.note }}
-                  </p>
-                </div>
+              <div
+                class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-purple-200/70 dark:border-slate-700/70 bg-[#F8F5FF] dark:bg-[#101827]/70 text-[#302B40] dark:text-[#F8FAFC] transition-transform duration-200 group-hover:scale-105"
+              >
+                <SkillLogo :name="skill.name" />
+              </div>
+              <div class="min-w-0">
+                <h3 class="font-display text-sm font-semibold text-[#302B40] dark:text-[#F8FAFC] truncate">
+                  {{ skill.name }}
+                </h3>
+                <p class="mt-0.5 text-[11.5px] leading-snug text-[#706780] dark:text-[#CBD5E1]">
+                  {{ skill.note }}
+                </p>
               </div>
             </div>
           </div>

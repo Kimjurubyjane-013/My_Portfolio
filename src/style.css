@@ -8,29 +8,29 @@
     --font-display: 'Space Grotesk', 'Inter', system-ui, sans-serif;
     --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
 
-    --bg-primary: #FBF8FF;
-    --bg-secondary: #F4ECFF;
+    --bg-primary: #FAF8FF;
+    --bg-secondary: #F1ECFF;
     --bg-surface: #FFFFFF;
-    --bg-surface-2: #F8F2FF;
+    --bg-surface-2: #F8F5FF;
     --accent-primary: #A78BFA;
-    --accent-secondary: #C084FC;
-    --accent-highlight: #EDE9FE;
-    --text-primary: #302342;
-    --text-secondary: #786A8C;
-    --border-subtle: rgba(167, 139, 250, 0.24);
+    --accent-secondary: #C4B5FD;
+    --accent-highlight: #E9D5FF;
+    --text-primary: #302B40;
+    --text-secondary: #706780;
+    --border-subtle: rgba(112, 103, 128, 0.16);
   }
 
   html.dark {
-    --bg-primary: #171126;
-    --bg-secondary: #211833;
-    --bg-surface: #2A2040;
-    --bg-surface-2: #34264F;
-    --accent-primary: #C4A1FF;
-    --accent-secondary: #E0B7FF;
-    --accent-highlight: #F0D9FF;
-    --text-primary: #FAF7FF;
-    --text-secondary: #C6B9D8;
-    --border-subtle: rgba(196, 161, 255, 0.2);
+    --bg-primary: #101827;
+    --bg-secondary: #172235;
+    --bg-surface: #1D2A40;
+    --bg-surface-2: #24334D;
+    --accent-primary: #A78BFA;
+    --accent-secondary: #93C5FD;
+    --accent-highlight: #E9D5FF;
+    --text-primary: #F8FAFC;
+    --text-secondary: #CBD5E1;
+    --border-subtle: rgba(147, 197, 253, 0.16);
   }
 
   html {
@@ -55,23 +55,23 @@
   }
 }
 
-/* Cute Purple Aesthetic Surface Cards */
+/* Soft Lavender Light & Midnight Navy Dark surface cards */
 .glass-card {
-  background: rgba(255, 255, 255, 0.9);
+  background: rgba(255, 255, 255, 0.92);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   border: 1px solid var(--border-subtle);
   box-shadow:
-    0 12px 30px -14px rgba(124, 58, 237, 0.12),
-    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+    0 12px 30px -14px rgba(48, 43, 64, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
 }
 
 html.dark .glass-card {
-  background: linear-gradient(155deg, rgba(42, 32, 64, 0.92), rgba(52, 38, 79, 0.86));
-  border: 1px solid rgba(196, 161, 255, 0.2);
+  background: linear-gradient(155deg, rgba(29, 42, 64, 0.92), rgba(36, 51, 77, 0.86));
+  border: 1px solid rgba(147, 197, 253, 0.16);
   box-shadow:
-    0 16px 38px -18px rgba(10, 6, 20, 0.72),
-    inset 0 1px 0 rgba(240, 217, 255, 0.06);
+    0 16px 38px -18px rgba(4, 9, 20, 0.72),
+    inset 0 1px 0 rgba(248, 250, 252, 0.05);
 }
 
 .glass-card-hover {
@@ -82,26 +82,26 @@ html.dark .glass-card {
 
 .glass-card-hover:hover {
   transform: translateY(-3px);
-  border-color: rgba(167, 139, 250, 0.52);
-  box-shadow: 0 16px 36px -14px rgba(167, 139, 250, 0.24);
+  border-color: rgba(167, 139, 250, 0.48);
+  box-shadow: 0 16px 36px -14px rgba(167, 139, 250, 0.22);
 }
 
 html.dark .glass-card-hover:hover {
-  border-color: rgba(196, 161, 255, 0.45);
+  border-color: rgba(147, 197, 253, 0.38);
   box-shadow:
-    0 20px 42px -16px rgba(12, 8, 24, 0.8),
-    0 0 22px -6px rgba(196, 161, 255, 0.2);
+    0 20px 42px -16px rgba(4, 9, 20, 0.82),
+    0 0 22px -6px rgba(167, 139, 250, 0.18);
 }
 
 .gradient-text {
-  background: linear-gradient(135deg, #8B5CF6 0%, #A78BFA 50%, #C084FC 100%);
+  background: linear-gradient(135deg, #7C3AED 0%, #A78BFA 52%, #60A5FA 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
 html.dark .gradient-text {
-  background: linear-gradient(135deg, #C4A1FF 0%, #E0B7FF 55%, #F0D9FF 100%);
+  background: linear-gradient(135deg, #C4B5FD 0%, #A78BFA 50%, #93C5FD 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -109,7 +109,7 @@ html.dark .gradient-text {
 
 .gradient-border-btn {
   position: relative;
-  background: linear-gradient(135deg, rgba(167, 139, 250, 0.16), rgba(224, 183, 255, 0.14));
+  background: linear-gradient(135deg, rgba(167, 139, 250, 0.14), rgba(147, 197, 253, 0.14));
 }
 
 @keyframes floatSlow {

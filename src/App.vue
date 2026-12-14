@@ -18,19 +18,24 @@ import InternshipSection from './components/InternshipSection.vue'
 import ContactSection from './components/ContactSection.vue'
 import FooterSection from './components/FooterSection.vue'
 
-function getViewFromHash(hash: string): AppView {
+function getViewFromLocation(): AppView {
+  const path = window.location.pathname.replace(/\/+$/, '') || '/'
+  if (path === '/projects') return 'projects'
+  const hash = window.location.hash
+  if (hash === '#/projects') return 'projects'
   if (hash === '#/skills') return 'skills'
   if (hash === '#/certificates') return 'certificates'
   if (hash === '#/internship') return 'internship'
   return 'home'
 }
 
-const currentView = ref<AppView>(getViewFromHash(window.location.hash))
+const currentView = ref<AppView>(getViewFromLocation())
 const { isDark, toggleTheme } = useTheme()
 const { activeSection, isScrolled, scrollToSection } = useScrollSpy(currentView)
 
 const activeNavId = computed<string>(() => {
   if (currentView.value === 'skills') return 'skills'
+  if (currentView.value === 'projects') return 'projects'
   if (currentView.value === 'certificates') return 'certificates'
   if (currentView.value === 'internship') return 'internship'
   return activeSection.value
@@ -40,9 +45,15 @@ type PageView = Exclude<AppView, 'home'>
 
 function openPageView(page: PageView, updateHistory = true) {
   currentView.value = page
-  const targetHash = `#/${page}`
-  if (updateHistory && window.location.hash !== targetHash) {
-    window.history.pushState(null, '', targetHash)
+  if (page === 'projects') {
+    if (updateHistory && window.location.pathname !== '/projects') {
+      window.history.pushState(null, '', '/projects')
+    }
+  } else {
+    const targetHash = `#/${page}`
+    if (updateHistory && (window.location.pathname !== '/' || window.location.hash !== targetHash)) {
+      window.history.pushState(null, '', `/${targetHash}`)
+    }
   }
   window.scrollTo({ top: 0, behavior: 'auto' })
 }
@@ -50,6 +61,11 @@ function openPageView(page: PageView, updateHistory = true) {
 async function handleNavigate(id: string) {
   if (id === 'skills-page') {
     openPageView('skills')
+    return
+  }
+
+  if (id === 'projects-page') {
+    openPageView('projects')
     return
   }
 
@@ -65,10 +81,10 @@ async function handleNavigate(id: string) {
   }
 
   const sectionId = isHomeSectionId(id) ? id : 'home'
-  const targetHash = `#${sectionId}`
+  const targetUrl = `/#${sectionId}`
 
-  if (window.location.hash !== targetHash) {
-    window.history.pushState(null, '', targetHash)
+  if (window.location.pathname !== '/' || window.location.hash !== `#${sectionId}`) {
+    window.history.pushState(null, '', targetUrl)
   }
 
   if (currentView.value !== 'home') {
@@ -80,18 +96,22 @@ async function handleNavigate(id: string) {
 }
 
 function handleBackToHome() {
-  handleNavigate('home')
+  if (window.location.pathname !== '/' || window.location.hash) {
+    window.history.pushState(null, '', '/')
+  }
+  currentView.value = 'home'
+  window.scrollTo({ top: 0, behavior: 'auto' })
 }
 
 function syncFromHistory() {
-  const hash = window.location.hash
-  const nextView = getViewFromHash(hash)
+  const nextView = getViewFromLocation()
 
   if (nextView !== 'home') {
     openPageView(nextView, false)
     return
   }
 
+  const hash = window.location.hash
   const rawId = hash.startsWith('#') && !hash.startsWith('#/') ? hash.slice(1) : 'home'
   const sectionId = isHomeSectionId(rawId) ? rawId : 'home'
   currentView.value = 'home'
@@ -142,7 +162,7 @@ onUnmounted(() => {
           <AboutSection />
           <ExperienceSection @navigate="handleNavigate" />
           <SkillsSection @navigate="handleNavigate" />
-          <ProjectsSection />
+          <ProjectsSection @navigate="handleNavigate" />
           <HomeCertificatesSection @navigate="handleNavigate" />
           <LearningSection />
           <ContactSection @navigate="handleNavigate" />
@@ -150,6 +170,12 @@ onUnmounted(() => {
 
         <SkillsPage
           v-else-if="currentView === 'skills'"
+          @back="handleBackToHome"
+        />
+
+        <ProjectsSection
+          v-else-if="currentView === 'projects'"
+          page-mode
           @back="handleBackToHome"
         />
 
