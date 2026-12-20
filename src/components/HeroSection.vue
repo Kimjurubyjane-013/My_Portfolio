@@ -1,11 +1,23 @@
+<script lang="ts">
+let hasRevealedHero = false
+</script>
+
 <script setup lang="ts">
+import { onMounted, ref } from 'vue'
 import { ArrowRight, Download, Github, Linkedin, Mail, Sparkles } from 'lucide-vue-next'
 import { PROFILE } from '../data/profile'
 import { useCvDownloadUrl } from '../utils/cvDownload'
 import BrandMonogram from './BrandMonogram.vue'
 import HeroIllustration from './HeroIllustration.vue'
+import SkillBroadcastBar from './SkillBroadcastBar.vue'
 
 const { cvDownloadUrl } = useCvDownloadUrl()
+const shouldAnimateHero = ref(!hasRevealedHero)
+const nameWords = PROFILE.name.split(' ')
+
+onMounted(() => {
+  hasRevealedHero = true
+})
 
 const emit = defineEmits<{
   (e: 'navigate', id: string): void
@@ -21,9 +33,12 @@ const emit = defineEmits<{
       <div class="grid items-center gap-9 lg:grid-cols-12 lg:gap-8">
         <!-- Left Content -->
         <div class="lg:col-span-7 space-y-5">
-          <!-- Status Pill + JHPH Brand Mark -->
-          <div class="flex flex-wrap items-center gap-2.5">
-            <BrandMonogram size="sm" />
+          <!-- Aurora Orbit Centerpiece (Hero Aura Animation) + Status Pill -->
+          <div class="space-y-3">
+            <div class="flex flex-wrap items-center gap-3">
+              <BrandMonogram size="hero" animation="aura" />
+            </div>
+
             <div
               class="inline-flex items-center gap-2 rounded-full border border-[#A78BFA]/35 bg-[#A78BFA]/12 px-3.5 py-1.5 text-xs font-medium text-[#6D28D9] dark:text-[#E0B7FF] backdrop-blur-md"
             >
@@ -32,22 +47,35 @@ const emit = defineEmits<{
             </div>
           </div>
 
-          <!-- Greeting + Name -->
+          <!-- Greeting + Name (staggered reveal once per page load; accessible full text) -->
           <div class="space-y-2">
-            <p class="text-sm sm:text-base font-medium text-[#786A8C] dark:text-[#C6B9D8]">
+            <p class="text-sm sm:text-base font-medium text-[#706780] dark:text-[#CBD5E1]">
               Hello, I'm
             </p>
             <h1
-              class="font-display text-4xl sm:text-5xl lg:text-[3.3rem] font-bold tracking-tight text-[#302342] dark:text-[#FAF7FF] leading-[1.08]"
+              :aria-label="PROFILE.name"
+              class="font-display text-4xl sm:text-5xl lg:text-[3.3rem] font-bold tracking-tight text-[#302B40] dark:text-[#F8FAFC] leading-[1.08]"
             >
-              <span class="gradient-text">{{ PROFILE.name }}</span>
+              <span class="sr-only">{{ PROFILE.name }}</span>
+              <span aria-hidden="true" class="inline-flex flex-wrap gap-x-[0.26em]">
+                <span
+                  v-for="(word, idx) in nameWords"
+                  :key="word + idx"
+                  class="gradient-text inline-block"
+                  :class="shouldAnimateHero ? 'hero-word-reveal' : ''"
+                  :style="shouldAnimateHero ? { animationDelay: `${idx * 75}ms` } : undefined"
+                >
+                  {{ word }}
+                </span>
+              </span>
             </h1>
             <p
-              class="font-display text-base sm:text-lg font-semibold text-[#302342] dark:text-[#FAF7FF]"
+              class="font-display text-base sm:text-lg font-semibold text-[#302B40] dark:text-[#F8FAFC]"
+              :class="shouldAnimateHero ? 'hero-subtitle-reveal' : ''"
             >
               {{ PROFILE.roleLabel }}
-              <span class="mx-1.5 text-[#A78BFA] dark:text-[#C4A1FF]">|</span>
-              <span class="text-[#786A8C] dark:text-[#C6B9D8] font-medium">{{ PROFILE.careerDirection }}</span>
+              <span class="mx-1.5 text-[#A78BFA] dark:text-[#93C5FD]">|</span>
+              <span class="text-[#706780] dark:text-[#CBD5E1] font-medium">{{ PROFILE.careerDirection }}</span>
             </p>
           </div>
 
@@ -129,11 +157,55 @@ const emit = defineEmits<{
           </div>
         </div>
 
-        <!-- Right Futuristic Illustration -->
+        <!-- Right Layered Workspace Illustration -->
         <div class="lg:col-span-5">
           <HeroIllustration />
         </div>
       </div>
+
+      <!-- Futuristic Skill & Goal Broadcast Bar -->
+      <SkillBroadcastBar />
     </div>
   </section>
 </template>
+
+<style scoped>
+@keyframes heroWordIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes heroSubtitleIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-word-reveal {
+  animation: heroWordIn 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hero-subtitle-reveal {
+  animation: heroSubtitleIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.28s both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-word-reveal,
+  .hero-subtitle-reveal {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}
+</style>

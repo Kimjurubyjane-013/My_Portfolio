@@ -1,26 +1,34 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
   <defs>
-    <linearGradient id="jhphStroke" x1="4" y1="4" x2="60" y2="60" gradientUnits="userSpaceOnUse">
+    <linearGradient id="favAuroraText" x1="8" y1="22" x2="56" y2="42" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="#C4B5FD" />
-      <stop offset="50%" stop-color="#E9D5FF" />
+      <stop offset="52%" stop-color="#E9D5FF" />
       <stop offset="100%" stop-color="#93C5FD" />
     </linearGradient>
-    <linearGradient id="jhphBg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+    <linearGradient id="favAuroraBg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="#172235" />
-      <stop offset="100%" stop-color="#101827" />
+      <stop offset="100%" stop-color="#0B1020" />
     </linearGradient>
   </defs>
-  <rect width="64" height="64" rx="18" fill="url(#jhphBg)" />
-  <rect x="2.5" y="2.5" width="59" height="59" rx="15.5" stroke="url(#jhphStroke)" stroke-width="2.2" />
-  <text
-    x="50%"
-    y="53%"
-    dominant-baseline="middle"
-    text-anchor="middle"
-    fill="url(#jhphStroke)"
-    font-family="'Space Grotesk', system-ui, -apple-system, sans-serif"
-    font-weight="700"
-    font-size="15.5"
-    letter-spacing="1.4"
-  >JHPH</text>
+  <rect width="64" height="64" rx="18" fill="url(#favAuroraBg)" />
+  <!-- Sweeping Aurora Orbit -->
+  <ellipse
+    cx="32"
+    cy="33"
+    rx="26"
+    ry="10"
+    transform="rotate(-16 32 33)"
+    stroke="url(#favAuroraText)"
+    stroke-width="2"
+    stroke-opacity="0.7"
+  />
+  <!-- Simplified bold italic JHPH for crisp small-size legibility -->
+  <g transform="skewX(-10)" fill="url(#favAuroraText)">
+    <path d="M12 25 H22 L21 28 H18 V36.5 C18 39.2 16.2 40.5 13.4 40.5 C11.4 40.5 9.8 39.4 9.2 37.8 L11.8 36.8 C12.1 37.7 12.8 38.2 13.6 38.2 C14.8 38.2 15.5 37.5 15.5 36.2 V28 H11 L12 25 Z" />
+    <path d="M24 25 H27 V31 H33 V25 H36 V40 H33 V33.5 H27 V40 H24 V25 Z" />
+    <path d="M39 25 H46.5 C49.5 25 51.3 26.7 51.3 29.4 C51.3 32.1 49.5 33.8 46.5 33.8 H42 V40 H39 V25 Z M42 27.5 V31.3 H46 C47.6 31.3 48.5 30.6 48.5 29.4 C48.5 28.2 47.6 27.5 46 27.5 H42 Z" />
+    <path d="M53.5 25 H56.5 V31 H61.5 V25 H64.5 V40 H61.5 V33.5 H56.5 V40 H53.5 V25 Z" />
+  </g>
+  <!-- Star sparkle -->
+  <path d="M28 13 L29 15.8 L31.8 16.8 L29 17.8 L28 20.6 L27 17.8 L24.2 16.8 L27 15.8 Z" fill="#E0F2FE" />
 </svg>

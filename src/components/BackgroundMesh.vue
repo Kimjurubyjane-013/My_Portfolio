@@ -6,95 +6,98 @@ interface StarSpec {
   size: string
   delay: string
   duration: string
-  tone: 'blue' | 'violet' | 'white'
 }
 
-interface ParticleSpec {
+interface ShootingStarSpec {
   id: number
   left: string
   top: string
-  size: string
+  width: string
+  angle: string
   delay: string
   duration: string
 }
 
 const STARS: StarSpec[] = [
-  { id: 1, left: '6%', top: '12%', size: '2px', delay: '0.2s', duration: '3.6s', tone: 'white' },
-  { id: 2, left: '14%', top: '28%', size: '2.5px', delay: '1.4s', duration: '4.8s', tone: 'blue' },
-  { id: 3, left: '22%', top: '9%', size: '1.5px', delay: '2.1s', duration: '3.2s', tone: 'violet' },
-  { id: 4, left: '31%', top: '21%', size: '2px', delay: '0.7s', duration: '5.1s', tone: 'white' },
-  { id: 5, left: '42%', top: '15%', size: '3px', delay: '1.9s', duration: '4.3s', tone: 'blue' },
-  { id: 6, left: '54%', top: '8%', size: '2px', delay: '0.4s', duration: '3.9s', tone: 'white' },
-  { id: 7, left: '63%', top: '24%', size: '2.5px', delay: '2.8s', duration: '5.4s', tone: 'violet' },
-  { id: 8, left: '74%', top: '14%', size: '2px', delay: '1.1s', duration: '4.1s', tone: 'white' },
-  { id: 9, left: '84%', top: '19%', size: '3px', delay: '0.9s', duration: '4.6s', tone: 'blue' },
-  { id: 10, left: '92%', top: '11%', size: '2px', delay: '2.4s', duration: '3.7s', tone: 'white' },
-  { id: 11, left: '9%', top: '52%', size: '2px', delay: '1.6s', duration: '4.9s', tone: 'violet' },
-  { id: 12, left: '19%', top: '67%', size: '2.5px', delay: '0.3s', duration: '3.8s', tone: 'blue' },
-  { id: 13, left: '35%', top: '58%', size: '1.5px', delay: '2.5s', duration: '4.4s', tone: 'white' },
-  { id: 14, left: '48%', top: '44%', size: '2px', delay: '1.2s', duration: '5.2s', tone: 'blue' },
-  { id: 15, left: '61%', top: '62%', size: '2.5px', delay: '0.6s', duration: '3.5s', tone: 'white' },
-  { id: 16, left: '76%', top: '49%', size: '2px', delay: '2.2s', duration: '4.7s', tone: 'violet' },
-  { id: 17, left: '88%', top: '64%', size: '3px', delay: '1.5s', duration: '5.0s', tone: 'blue' },
-  { id: 18, left: '12%', top: '84%', size: '2px', delay: '0.8s', duration: '4.2s', tone: 'white' },
-  { id: 19, left: '39%', top: '82%', size: '2.5px', delay: '2.7s', duration: '3.9s', tone: 'blue' },
-  { id: 20, left: '68%', top: '87%', size: '2px', delay: '1.3s', duration: '4.5s', tone: 'violet' },
-  { id: 21, left: '85%', top: '81%', size: '2px', delay: '0.5s', duration: '3.4s', tone: 'white' },
+  { id: 1, left: '8%', top: '14%', size: '2px', delay: '0s', duration: '3.6s' },
+  { id: 2, left: '21%', top: '11%', size: '2.5px', delay: '1.2s', duration: '4.4s' },
+  { id: 3, left: '36%', top: '18%', size: '2px', delay: '2.1s', duration: '3.9s' },
+  { id: 4, left: '53%', top: '13%', size: '2.5px', delay: '0.7s', duration: '4.2s' },
+  { id: 5, left: '14%', top: '48%', size: '2px', delay: '1.8s', duration: '3.8s' },
+  { id: 6, left: '43%', top: '64%', size: '2px', delay: '0.4s', duration: '4.6s' },
+  { id: 7, left: '62%', top: '78%', size: '2.5px', delay: '2.5s', duration: '3.7s' },
+  { id: 8, left: '27%', top: '83%', size: '2px', delay: '1.4s', duration: '4.1s' },
+  { id: 9, left: '89%', top: '68%', size: '2px', delay: '0.9s', duration: '4.0s' },
 ]
 
-const PARTICLES: ParticleSpec[] = [
-  { id: 1, left: '16%', top: '38%', size: '4px', delay: '0s', duration: '14s' },
-  { id: 2, left: '34%', top: '72%', size: '5px', delay: '2s', duration: '18s' },
-  { id: 3, left: '56%', top: '30%', size: '4px', delay: '4s', duration: '16s' },
-  { id: 4, left: '72%', top: '74%', size: '5px', delay: '1s', duration: '20s' },
-  { id: 5, left: '86%', top: '42%', size: '4px', delay: '3s', duration: '15s' },
+const SPARKLES = [
+  { id: 1, left: '12%', top: '52%', size: '12px', delay: '0.5s' },
+  { id: 2, left: '66%', top: '76%', size: '14px', delay: '1.8s' },
+]
+
+const SHOOTING_STARS: ShootingStarSpec[] = [
+  { id: 1, left: '62%', top: '10%', width: '110px', angle: '-28deg', delay: '1.8s', duration: '13s' },
+  { id: 2, left: '88%', top: '26%', width: '92px', angle: '-22deg', delay: '8.5s', duration: '17s' },
+  { id: 3, left: '44%', top: '6%', width: '84px', angle: '-32deg', delay: '15s', duration: '21s' },
 ]
 </script>
 
 <template>
-  <div class="pointer-events-none fixed inset-0 -z-10 overflow-hidden" aria-hidden="true">
-    <!-- Light mode: airy lavender off-white sky (#FAF8FF -> #F1ECFF -> #F8F5FF) -->
-    <!-- Dark mode: midnight navy / slate canvas (#101827 -> #172235 -> #101827) -->
-    <div
-      class="absolute inset-0 bg-gradient-to-b from-[#FAF8FF] via-[#F1ECFF] to-[#F8F5FF] dark:from-[#101827] dark:via-[#172235] dark:to-[#101827] transition-colors duration-500"
+  <!-- Unified Cinematic Cosmic Universe (identical composition in Light & Dark Modes) -->
+  <div
+    class="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-[#FAF8FF] dark:bg-[#0B1020]"
+    aria-hidden="true"
+  >
+    <!-- Light Mode Cosmic Scene (realistic right-side planet + softened nebula density) -->
+    <img
+      src="/assets/bg/cosmic-light.jpg"
+      alt=""
+      class="cosmic-scene block dark:hidden h-full w-full object-cover object-[74%_center] sm:object-right opacity-[0.9]"
     />
 
-    <!-- Soft ambient nebula glows (active in both light & dark modes) -->
-    <div
-      class="animate-pulse-glow absolute -top-40 -left-24 h-[30rem] w-[30rem] rounded-full bg-[#A78BFA]/26 dark:bg-[#A78BFA]/14 blur-[130px]"
-    />
-    <div
-      class="animate-float-slow absolute top-1/4 -right-28 h-[32rem] w-[32rem] rounded-full bg-[#93C5FD]/28 dark:bg-[#93C5FD]/14 blur-[140px]"
-    />
-    <div
-      class="animate-pulse-glow absolute bottom-[-8rem] left-1/3 h-[24rem] w-[28rem] rounded-full bg-[#E9D5FF]/45 dark:bg-[#24334D]/55 blur-[130px]"
+    <!-- Dark Mode Cosmic Scene (realistic right-side planet + softened nebula density) -->
+    <img
+      src="/assets/bg/cosmic-dark.jpg"
+      alt=""
+      class="cosmic-scene hidden dark:block h-full w-full object-cover object-[74%_center] sm:object-right opacity-[0.9]"
     />
 
-    <!-- Subtle orbital coordinate grid -->
+    <!-- Subtle Right-Side Cloud Density Softener -->
     <div
-      class="absolute inset-0 opacity-[0.045] dark:opacity-[0.06]"
-      style="
-        background-image:
-          linear-gradient(to right, rgba(147, 197, 253, 0.35) 1px, transparent 1px),
-          linear-gradient(to bottom, rgba(167, 139, 250, 0.35) 1px, transparent 1px);
-        background-size: 64px 64px;
-        mask-image: radial-gradient(ellipse 80% 70% at 50% 30%, black 30%, transparent 100%);
-        -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 30%, black 30%, transparent 100%);
-      "
+      class="absolute inset-0 bg-gradient-to-l from-[#FAF8FF]/14 via-transparent to-transparent dark:from-[#0B1020]/18 dark:via-transparent dark:to-transparent"
     />
 
-    <!-- Varied-interval twinkling stars (clearly visible in both dark and light modes) -->
+    <!-- Occasional Diagonal Shooting Stars (behind all content) -->
+    <div
+      v-for="s in SHOOTING_STARS"
+      :key="s.id"
+      class="shooting-star-track absolute"
+      :style="{
+        left: s.left,
+        top: s.top,
+        transform: `rotate(${s.angle})`,
+      }"
+    >
+      <span
+        class="shooting-star block h-[1.5px] rounded-full"
+        :style="{
+          width: s.width,
+          animationDelay: s.delay,
+          animationDuration: s.duration,
+        }"
+      />
+    </div>
+
+    <!-- Subtle Left-Edge Readability Scrim (keeps left typography crisp while keeping right planet vivid) -->
+    <div
+      class="absolute inset-0 bg-[#FAF8FF]/22 dark:bg-[#0B1020]/22 sm:bg-transparent sm:bg-gradient-to-r sm:from-[#FAF8FF]/45 sm:via-transparent sm:to-transparent dark:sm:from-[#0B1020]/45 dark:sm:via-transparent dark:sm:to-transparent"
+    />
+
+    <!-- Gentle Twinkling Stars -->
     <span
       v-for="star in STARS"
       :key="star.id"
-      class="space-star absolute rounded-full"
-      :class="
-        star.tone === 'blue'
-          ? 'bg-[#60A5FA]/80 dark:bg-[#93C5FD]'
-          : star.tone === 'violet'
-            ? 'bg-[#8B5CF6]/75 dark:bg-[#A78BFA]'
-            : 'bg-[#A78BFA]/70 dark:bg-[#F8FAFC]'
-      "
+      class="space-star absolute rounded-full bg-[#7653B8]/65 dark:bg-[#E0F2FE]"
       :style="{
         left: star.left,
         top: star.top,
@@ -105,68 +108,106 @@ const PARTICLES: ParticleSpec[] = [
       }"
     />
 
-    <!-- Slowly drifting cosmic dust particles -->
-    <span
-      v-for="p in PARTICLES"
-      :key="p.id"
-      class="space-particle absolute rounded-full bg-[#8B5CF6]/45 dark:bg-[#93C5FD]/40 blur-[0.5px]"
+    <!-- Subtle 4-Point Sparkles -->
+    <svg
+      v-for="sp in SPARKLES"
+      :key="sp.id"
+      viewBox="0 0 24 24"
+      class="space-star absolute text-[#7653B8]/50 dark:text-[#B9A0F5]/80"
       :style="{
-        left: p.left,
-        top: p.top,
-        width: p.size,
-        height: p.size,
-        animationDelay: p.delay,
-        animationDuration: p.duration,
+        left: sp.left,
+        top: sp.top,
+        width: sp.size,
+        height: sp.size,
+        animationDelay: sp.delay,
+        animationDuration: '4.6s',
       }"
-    />
-
-    <!-- Occasional subtle shooting star -->
-    <span class="shooting-star" />
+      fill="currentColor"
+    >
+      <path d="M12 2 L14.2 9.8 L22 12 L14.2 14.2 L12 22 L9.8 14.2 L2 12 L9.8 9.8 Z" />
+    </svg>
   </div>
 </template>
 
 <style scoped>
+:global(:root) {
+  --planet-lit: #F5F0FF;
+  --planet-mid: #D8C7FA;
+  --planet-shadow: #A98CE8;
+  --planet-deep: #7E62C4;
+  --shoot-head: #7C3AED;
+  --shoot-mid: rgba(139, 92, 246, 0.55);
+  --shoot-tail: rgba(96, 165, 250, 0);
+}
+
+:global(html.dark) {
+  --planet-lit: #D8C9FB;
+  --planet-mid: #7653B8;
+  --planet-shadow: #3B256B;
+  --planet-deep: #15132E;
+  --shoot-head: #F8FAFC;
+  --shoot-mid: rgba(139, 191, 234, 0.78);
+  --shoot-tail: rgba(185, 160, 245, 0);
+}
+
+@keyframes cosmicDrift {
+  0%,
+  100% {
+    transform: scale(1.01) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.035) translate3d(-0.5%, -0.35%, 0);
+  }
+}
+
+@keyframes planetGlowPulse {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 0.78;
+  }
+}
+
 @keyframes starTwinkle {
   0%,
   100% {
-    opacity: 0.2;
+    opacity: 0.22;
     transform: scale(0.9);
   }
   50% {
-    opacity: 0.9;
-    transform: scale(1.2);
+    opacity: 0.92;
+    transform: scale(1.18);
   }
 }
 
-@keyframes particleDrift {
+@keyframes shootingMeteor {
   0%,
-  100% {
+  78% {
+    opacity: 0;
     transform: translate3d(0, 0, 0);
-    opacity: 0.25;
   }
-  50% {
-    transform: translate3d(18px, -22px, 0);
-    opacity: 0.65;
-  }
-}
-
-@keyframes shootingStar {
-  0%,
   82% {
-    opacity: 0;
-    transform: translate3d(0, 0, 0) rotate(-28deg);
+    opacity: 0.92;
   }
-  85% {
-    opacity: 0.75;
-  }
-  94% {
+  92% {
     opacity: 0;
-    transform: translate3d(-260px, 140px, 0) rotate(-28deg);
+    transform: translate3d(-340px, 0, 0);
   }
   100% {
     opacity: 0;
-    transform: translate3d(-260px, 140px, 0) rotate(-28deg);
+    transform: translate3d(-340px, 0, 0);
   }
+}
+
+.cosmic-scene {
+  animation: cosmicDrift 28s ease-in-out infinite;
+  will-change: transform;
+}
+
+.planet-glow {
+  animation: planetGlowPulse 9s ease-in-out infinite;
 }
 
 .space-star {
@@ -175,28 +216,35 @@ const PARTICLES: ParticleSpec[] = [
   animation-iteration-count: infinite;
 }
 
-.space-particle {
-  animation-name: particleDrift;
-  animation-timing-function: ease-in-out;
+.shooting-star {
+  position: relative;
+  background: linear-gradient(90deg, var(--shoot-head) 0%, var(--shoot-mid) 35%, var(--shoot-tail) 100%);
+  animation-name: shootingMeteor;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
   animation-iteration-count: infinite;
+  opacity: 0;
 }
 
-.shooting-star {
+.shooting-star::before {
+  content: '';
   position: absolute;
-  top: 14%;
-  right: 12%;
-  width: 72px;
-  height: 1.5px;
+  left: -1px;
+  top: 50%;
+  width: 3.5px;
+  height: 3.5px;
   border-radius: 9999px;
-  background: linear-gradient(90deg, rgba(167, 139, 250, 0.85), transparent);
-  animation: shootingStar 16s linear infinite;
+  transform: translateY(-50%);
+  background: var(--shoot-head);
+  box-shadow: 0 0 8px var(--shoot-mid);
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .cosmic-scene,
+  .planet-glow,
   .space-star,
-  .space-particle,
   .shooting-star {
     animation: none;
+    transform: none;
   }
   .shooting-star {
     opacity: 0;

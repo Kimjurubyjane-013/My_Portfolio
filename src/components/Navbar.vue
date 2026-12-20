@@ -47,7 +47,7 @@ function handleNav(id: string) {
         @click.prevent="handleNav('home')"
         class="group flex items-center gap-2.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#A78BFA] rounded-xl shrink-0"
       >
-        <BrandMonogram class="transition-transform duration-300 group-hover:scale-105" />
+        <BrandMonogram size="sm" animation="laser" class="transition-transform duration-300 group-hover:scale-105" />
         <div class="hidden xl:block">
           <p class="font-display text-sm font-semibold tracking-tight text-[#302342] dark:text-[#FAF7FF]">
             {{ PROFILE.name }}

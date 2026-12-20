@@ -28,14 +28,14 @@ function dismissSplash(fadeMs: number) {
 
 onMounted(() => {
   const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches
-  const displayDuration = reducedMotion ? 160 : 680
-  const fadeDuration = reducedMotion ? 120 : 320
+  const displayDuration = reducedMotion ? 140 : 520
+  const fadeDuration = reducedMotion ? 100 : 280
 
   fadeTimer = window.setTimeout(() => dismissSplash(fadeDuration), displayDuration)
   // Hard failsafe so splash can never stay stuck regardless of API/network state.
   failsafeTimer = window.setTimeout(() => {
     visible.value = false
-  }, 1400)
+  }, 1100)
 })
 
 onUnmounted(() => {
